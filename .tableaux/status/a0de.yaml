@@ -1,3 +1,4 @@
 gate: defined
 state: nominal
-note: The design is next; the owner's rulings of 2026-12-06 fix its content
+reason: review
+note: design/a0de.md on branch wave/a0de-design awaits the owner's review at the design gate
