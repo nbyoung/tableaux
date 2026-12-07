@@ -1,0 +1,36 @@
+# expected.yaml : the base project with version.yaml at 0.5.0 and no gate that states a risk,
+# conditions or guidance. The fields are optional, so the project reads as it does at 0.4.0:
+# the same findings, none, and the same facts, each gate by its criteria alone.
+entry: gate-criteria-alone
+language: 0.5.0
+valid: true
+findings: []
+
+owner: olive@example.org
+root: "e4a1"
+count: { tasks: 2, leaves: 1 }
+order: ["e4a1", "b2c9"]
+
+gates:
+  - { key: undefined, criteria: No one has started work on the definition }
+  - { key: defined,   criteria: "Title, description, assignee and references exist" }
+  - { key: design,    criteria: A model and sufficient tests exist }
+  - { key: release,   criteria: All variants documented and approved }
+
+tasks:
+  "e4a1":
+    parent: null
+    authorities: []
+    authorisation: { state: authorised, commit: only, by: olive@example.org }
+    status: { gate: defined, state: nominal, date: 2026-09-01, derived: true, from: "b2c9" }
+  "b2c9":
+    parent: "e4a1"
+    authorities: [olive@example.org]
+    authorisation: { state: authorised, commit: only, by: olive@example.org }
+    junctions:
+      default: { kind: plain, contributor: pat@example.org }
+    applicable: [undefined, defined, design, release]
+    status: { gate: defined, state: nominal, date: 2026-09-01, recorder: olive@example.org, commit: only }
+    events:
+      - { date: 2026-09-01, commit: only, by: olive@example.org, task: "b2c9", event: task }
+      - { date: 2026-09-01, commit: only, by: olive@example.org, task: "b2c9", event: status, gate: defined, state: nominal }

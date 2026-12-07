@@ -40,7 +40,10 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 KEY = re.compile(r"^[a-z][a-z0-9_-]*$")
 SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 ABSOLUTE = re.compile(r"^[a-z][a-z0-9+.-]*://|^[^/@:]+@[^/:]+:")   # a scheme, or an scp-like user@host:path
-TOOL = (0, 4)                      # the language version the schemas define, major.minor
+TOOL = (0, 5)                      # the language version the schemas define, major.minor
+GATE_FIELDS = {"key", "symbol", "name", "criteria"}
+GATE_LATER = ("risk", "conditions", "guidance")   # a gate's optional fields, of language 0.5.0
+GATE_CONDITIONS = (0, 5, 0)        # the version that introduces them
 PLAIN = {"contributor", "model", "reviewer", "references"}
 TASK_FIELDS = {"title", "description", "assignee", "references", "requires", "subproject", "junctions", "parent"}
 REQ_FIELDS = {"id", "subproject", "from", "to", "text"}
@@ -79,6 +82,24 @@ def _first_wins(node):
         return yaml.SafeLoader("").construct_object(yaml.ScalarNode(tag, node.value), deep=True)
     except yaml.YAMLError:
         return node.value
+
+
+def before(version, release):
+    """Whether a version.yaml document states a well-formed language before a release."""
+    text = version.get("tableaux") if isinstance(version, dict) else None
+    return isinstance(text, str) and bool(SEMVER.match(text)) and tuple(int(x) for x in text.split(".")) < release
+
+
+def gate_facts(doc, version):
+    """The gates fact of expected.yaml: each gate in order with its key and criteria, and its
+    risk, conditions and guidance where the gate states them and the language holds them."""
+    out = []
+    for x in (doc or {}).get("gates") or []:
+        fact = {"key": x.get("key"), "criteria": x.get("criteria")}
+        if not before(version, GATE_CONDITIONS):
+            fact.update({n: x[n] for n in GATE_LATER if n in x})
+        out.append(fact)
+    return out
 
 
 class Id(str):
@@ -152,6 +173,8 @@ class Project:
         self.files = {}
         self.statuses = {}
         self.gates = []
+        self.gate_facts = []
+        self.by_version = False               # a G4 that the version alone gives, which the schemas accept
         self.states = []
         self.reasons = []
         self.version = None
@@ -326,6 +349,7 @@ class Project:
         states = g.get("states")
         reasons = g.get("reasons") or []
         self.gates = [x.get("key") for x in gates]
+        self.gate_facts = gate_facts(g, self.version)
         self.states = [x.get("key") for x in (states or [])]
         self.reasons = [x.get("key") for x in reasons]
         if set(g) - {"gates", "states", "reasons"}:
@@ -336,8 +360,17 @@ class Project:
             self.add("G3", file=f)
         for x in gates:
             k = x.get("key")
-            need = {"key", "symbol", "name", "criteria"}
-            if set(x) != need or any(not x.get(n) for n in need):
+            later = [n for n in GATE_LATER if n in x]
+            bad = set(x) - set(later) != GATE_FIELDS or any(not x.get(n) for n in GATE_FIELDS)
+            if "risk" in x and not (isinstance(x["risk"], str) and x["risk"]):
+                bad = True
+            for n in ("conditions", "guidance"):       # a list of at least one non-empty string
+                if n in x and not (isinstance(x[n], list) and x[n] and all(isinstance(i, str) and i for i in x[n])):
+                    bad = True
+            if later and before(self.version, GATE_CONDITIONS):
+                self.by_version |= not bad             # a project before 0.5.0 states none of the three:
+                bad = True                             # the version rejects the gate, not the schema
+            if bad:
                 self.add("G4", file=f, gate=k)
             if isinstance(k, str) and not KEY.match(k):
                 self.add("G5", file=f, gate=k)
@@ -991,6 +1024,17 @@ def check_history(name, exp, proj, problems):
             trunk = git(repo, "symbolic-ref", "--short", "refs/remotes/origin/HEAD").strip().split("/", 1)[1]
         except RuntimeError:
             trunk = tr.get("caller")
+    # the gates another ref states, read with the version that ref states
+    for branch, at in (exp.get("refs") or {}).items():
+        if "gates" in at:
+            try:
+                then = [yaml.safe_load(git(repo, "show", "%s:.tableaux/%s.yaml" % (lab.get(at.get("commit"), branch), n)))
+                        for n in ("gates", "version")]
+            except RuntimeError as e:
+                problems.append("%s: refs.%s: %s" % (name, branch, e))
+                continue
+            if at["gates"] != gate_facts(then[0], then[1]):
+                problems.append("%s: refs.%s: gates are %s" % (name, branch, gate_facts(then[0], then[1])))
     commits = trailers(repo, rev)
     for tid, t in (exp.get("tasks") or {}).items():
         a = t.get("authorisation")
@@ -1220,7 +1264,7 @@ def check_entry(name, problems):
     if exp.get("valid") and os.path.isdir(p):
         for msg in schema_problems(p):
             problems.append("%s: schema: %s" % (name, msg))
-    elif os.path.isdir(p) and any(f["rule"] in SCHEMA_RULES for f in findings):
+    elif os.path.isdir(p) and any(f["rule"] in SCHEMA_RULES for f in findings) and not proj.by_version:
         try:
             if not schema_problems(p):
                 problems.append("%s: the schemas accept a project that states a schema rule's finding" % name)
@@ -1249,6 +1293,8 @@ def compare(name, exp, proj, built, problems):
     errors = [f for f in findings if f["rule"] not in LENIENT]
     if not (os.path.isdir(p) and not errors):
         return
+    if "gates" in exp and exp["gates"] != proj.gate_facts:
+        problems.append("%s: gates are %s" % (name, proj.gate_facts))
     if "root" in exp and proj.root != exp["root"]:
         problems.append("%s: root is %s" % (name, proj.root))
     if "owner" in exp and proj.tasks[proj.root]["assignee"] != exp["owner"]:

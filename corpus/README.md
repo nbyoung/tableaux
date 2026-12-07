@@ -77,8 +77,9 @@ Three conventions in `expected.yaml` go beyond the table below. `trunk` states h
 | `valid`      | `true` when a validator reports no error; warnings leave it `true`                                        |
 | `findings[]` | What a validator reports: `rule` (an id from RULES.md), `severity`, and where it applies (`task`, `file`, `gate`), with an optional `message` a tool need not match |
 | `owner`, `root`, `count`, `order` | Project-wide facts: the owner's email, the root id, `{ tasks, leaves }`, and the tree in display order |
+| `gates[]`    | The gates in the file's order, each with its `key` and `criteria`, and its `risk`, `conditions` and `guidance` where the gate states them; a gate that states none carries none, and a project before language 0.5.0 carries none |
 | `tasks.<id>` | Per-task facts, below                                                                                     |
-| `refs.<branch>` | The same facts seen from another branch, with the label of its tip                                     |
+| `refs.<branch>` | The same facts seen from another branch, with the label of its tip; `gates` there reads that tip's `gates.yaml` and `version.yaml` |
 
 Per task:
 
@@ -138,15 +139,18 @@ Valid entries, each for what it shows:
 | `junction-review-waived` | The root states `reviewer: false` at design beside an agent: one leaf inherits the waiver and passes design with no `Reviewed:` commit, another states a reviewer and restores the review (F2) | `history.sh` |
 | `agent-work-under-person` | A person commits an agent's work at the agent's junction with its `Model:` and `Co-Authored-By:` trailers and reviews it there: exempt at 0.3.1, one H7 warning after the version rises; the person's co-authored commits stand as the person's record, review and authorisation (F1) | `history.sh` |
 | `reaffirmed-snapshot`  | `Reaffirmed:` trailers on a leaf whose next junction is recursive and on the root, a parent: two H8 warnings, two `reaffirmed` events, and every date as before | `history.sh` |
+| `gate-conditions`      | A project at language 0.5.0 whose gates state `risk`, `conditions` and `guidance` in every combination, one gate on one line, and a condition in quotes: the `gates` fact carries each field a gate states and no other | default      |
+| `gate-criteria-alone`  | The base project at language 0.5.0 with no gate that states a new field: the findings and facts of 0.4.0, each gate by its criteria alone | default      |
+| `gate-conditions-raised` | A history that crosses the raise to 0.5.0: the tip reads the design gate with its three fields, the branch that stops before the raise reads it by its criteria alone, and a status recorded before the raise stands | `history.sh` |
 | `tableaux-tooling`     | This repository at a named commit, read in place                                                                                        | none         |
 
-Invalid entries, one per rule in [RULES.md](RULES.md), 82 in all. Each is `base/` plus the one deviation its name states, and its `expected.yaml` lists the finding, or the findings when one deviation trips two rules (`tree-no-root` trips T8 and T10). The rule table names each entry.
+Invalid entries, one per rule in [RULES.md](RULES.md), 84 in all. Each is `base/` plus the one deviation its name states, and its `expected.yaml` lists the finding, or the findings when one deviation trips two rules (`tree-no-root` trips T8 and T10). The rule table names each entry.
 
 | Rule group           | Entries                                                                                                                                                                                                                                                                                                                                                           |
 |----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Project and version  | `no-tableaux-directory`, `version-missing`, `version-bad-pattern`, `version-unknown-field`, `version-major-mismatch`, `version-minor-ahead`, `version-trunk-empty` |
 | Reading a file       | `file-not-yaml`, `file-duplicate-key`, `file-yaml-feature`, `file-stray-path` |
-| Gates                | `gates-missing`, `gates-first-not-undefined`, `gates-only-undefined`, `gates-gate-missing-criteria`, `gates-bad-key`, `gates-duplicate-gate`, `gates-no-states`, `gates-negative-severity`, `gates-duplicate-state`, `gates-duplicate-reason`, `gates-unknown-field`, `gates-no-undefined-state`, `gates-complete-nonzero-severity` |
+| Gates                | `gates-missing`, `gates-first-not-undefined`, `gates-only-undefined`, `gates-gate-missing-criteria`, `gates-bad-key`, `gates-duplicate-gate`, `gates-no-states`, `gates-negative-severity`, `gates-duplicate-state`, `gates-duplicate-reason`, `gates-unknown-field`, `gates-no-undefined-state`, `gates-complete-nonzero-severity`, `gates-conditions-empty`, `gates-conditions-before-language` |
 | Agents               | `agents-not-email`, `agents-unlisted-model` |
 | Tasks and tree       | `task-bad-filename`, `task-missing-assignee`, `task-id-field`, `task-bad-email`, `junction-reviewer-true`, `task-reference-without-url`, `task-bad-id-pattern`, `tree-no-root`, `tree-two-roots`, `tree-parent-missing`, `tree-parent-cycle`, `task-parent-order-not-integer`, `task-parent-order-zero` |
 | Requires             | `requires-missing-task`, `requires-cycle`, `requires-self`, `requires-ancestor`, `requires-descendant`, `requires-from-not-applicable`, `requires-from-unknown-gate`, `requires-to-not-applicable`, `requires-unknown-field`, `requires-to-undefined`, `requires-subproject-without-id` |
