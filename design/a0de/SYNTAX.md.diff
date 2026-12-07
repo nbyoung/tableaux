@@ -1,0 +1,300 @@
+diff --git a/SYNTAX.md b/SYNTAX.md
+index bb5630c..eaac951 100644
+--- a/SYNTAX.md
++++ b/SYNTAX.md
+@@ -72,7 +72,7 @@ properties:
+ ### Example
+ 
+ ```yaml
+-tableaux: 0.4.0
++tableaux: 0.5.0
+ trunk: main
+ ```
+ 
+@@ -106,10 +106,13 @@ properties:
+       required: [key, symbol, name, criteria]
+       additionalProperties: false
+       properties:
+-        key:      { $ref: "#/$defs/key" }
+-        symbol:   { $ref: "#/$defs/symbol" }
+-        name:     { type: string, minLength: 1 }
+-        criteria: { type: string, minLength: 1 }
++        key:        { $ref: "#/$defs/key" }
++        symbol:     { $ref: "#/$defs/symbol" }
++        name:       { type: string, minLength: 1 }
++        criteria:   { type: string, minLength: 1 }
++        risk:       { type: string, minLength: 1 }
++        conditions: { type: array, minItems: 1, items: { type: string, minLength: 1 } }
++        guidance:   { type: array, minItems: 1, items: { type: string, minLength: 1 } }
+   states:
+     type: array
+     minItems: 2
+@@ -141,12 +144,17 @@ properties:
+ 
+ `gates` (required) lists the gates in the order tasks pass through them. The first gate is always `undefined`.
+ 
+-| Field      | Required | Meaning                                                           |
+-|------------|----------|-------------------------------------------------------------------|
+-| `key`      | Yes      | A unique identifier that other files use to name the gate         |
+-| `symbol`   | Yes      | The emoji that labels the gate's column in a view                 |
+-| `name`     | Yes      | The gate's human-readable name                                    |
+-| `criteria` | Yes      | The conditions a task meets to complete the gate                  |
++| Field        | Required | Meaning                                                                                |
++|--------------|----------|----------------------------------------------------------------------------------------|
++| `key`        | Yes      | A unique identifier that other files use to name the gate                              |
++| `symbol`     | Yes      | The emoji that labels the gate's column in a view                                      |
++| `name`       | Yes      | The gate's human-readable name                                                         |
++| `criteria`   | Yes      | A one-line summary of the conditions a task meets to complete the gate                 |
++| `risk`       | No       | The dominant risk the gate retires                                                     |
++| `conditions` | No       | The statements a reviewer checks to accept the gate's work; `criteria` summarises them |
++| `guidance`   | No       | Advice and examples that inform the work and bind no one                               |
++
++`risk`, `conditions` and `guidance` belong to the language from 0.5.0: a project whose `version.yaml` states an earlier language states none of them ([README.md](README.md#gates)). A gate that states `conditions` or `guidance` lists at least one item, so a gate with nothing to list leaves the field out. Each item is one YAML string: an item that holds a colon followed by a space stands in quotes, since YAML otherwise reads it as a mapping and the schema rejects it.
+ 
+ `states` (required) lists the states a task takes with respect to its current gate. It always includes `undefined`, the state at the `undefined` gate, and `complete`, the state at the last applicable gate, both with severity `0`.
+ 
+@@ -171,21 +179,201 @@ A symbol is best one code point that a terminal draws as an emoji by itself, as
+ 
+ ### Examples
+ 
++A gate states its `criteria` alone, on one line, or adds any of `risk`, `conditions` and `guidance`. Both forms stand in one file, and this file of two gates shows one of each.
++
++```yaml
++# gates.yaml — two gates, one in each form
++gates:
++  - { key: undefined, symbol: ❔, name: Undefined, criteria: No one has started work on the definition }
++  - key: unit
++    symbol: 📏
++    name: Unit test
++    criteria: All prescribed unit tests pass
++    risk: A component does not meet its own specification
++    conditions:
++      - Every defined unit test passes in every execution environment, target and hardware configuration the design defines
++      - Every defined unit test runs; the reviewer accepts each one skipped, disabled or waived
++      - The tests run against the artefacts and pinned versions the implementation gate produced
++    guidance:
++      - A configuration left untested here moves its risk to integration
++
++states:
++  - { key: undefined, symbol: ⚪, severity: 0, synopsis: The work has not yet been defined }
++  - { key: nominal,   symbol: 🟢, severity: 1, synopsis: The work is proceeding as expected }
++  - { key: complete,  symbol: ✅, severity: 0, synopsis: All deliverables satisfy their requirements }
++
++reasons:
++  - { key: review, symbol: 👓, synopsis: The work waits for its reviewer }
++```
++
++A project does not write its gates from nothing: it copies the software gate set below, and adds the physical gates where it needs them.
++
++### The software gate set
++
+ The software gate set suits a project whose deliverable is software, as most are. Copy it as `.tableaux/gates.yaml`.
+ 
++The set is a risk ladder. Each row names the dominant risk that remains when a task reaches the gate, the evidence that retires it, and the trade-off the gate's contributor manages.
++
++| Gate | Dominant risk retired | Evidence | Trade-off |
++|---|---|---|---|
++| `undefined` | None: the gate records a need | The task's file | — |
++| `defined` 📝 | Nobody agrees what the task delivers, why, or who answers for it | An authorised definition | Precision against premature commitment: enough to guide the mockup, no more |
++| `mockup` 📌 | The task delivers the wrong outcome | A cheap model that provokes deliberation | Fidelity against cost and anchoring |
++| `function` 🔧 | The chosen technology cannot achieve the function | A demonstration in that technology | Narrowness (fast feasibility evidence) against coverage (left to design) |
++| `performance` ⚡, `reliability` ⚓ | The technology cannot reach a physical target | A prototype measurement | Measurement cost against design commitment |
++| `design` 📐 | The solution does not hold across every environment, input and interface, or its parts do not compose | A model and its tests | Completeness against time; a gap surfaces later as rework |
++| `implementation` 🧱 | The solution cannot be built as designed, completely and repeatably | Complete, pinned, buildable artefacts | When to define unit tests: with the code or before it |
++| `unit` 📏 | A component misses its own specification | Passing unit tests in every configuration | Configuration breadth against equipment and time |
++| `integrate` 🔗 | Components that work alone fail together | Passing system and integration tests | Integrating early and often against churn |
++| `validate` 🌍 | The verified solution does not serve its users | Passing field evaluation | Field breadth against cost and delay |
++| `release` 🚀 | The delivered solution cannot be identified, reproduced, supported or traced to its approval | Approved, documented, controlled variants | Control against speed |
++
++The ladder moves from **what** (defined, mockup), through **whether it can work** (function, physical gates) and **how** (design, implementation), to **whether it does work**. Verification (`unit`, `integrate`) checks the solution against its specification; validation (`validate`) checks the specification against the need. `release` makes the result controllable.
++
+ ```yaml
+ # gates.yaml — the software gate set
+ gates:
+-  - { key: undefined,      symbol: ❔, name: Undefined,            criteria: No one has started work on the definition }
+-  - { key: defined,        symbol: 📝, name: Defined,              criteria: "Title, description, assignee and references exist" }
+-  - { key: mockup,         symbol: 📌, name: Mockup,               criteria: A non-technical mockup of the outcome exists }
+-  - { key: function,       symbol: 🔧, name: Functional prototype, criteria: A technical demonstration of function exists }
+-  - { key: design,         symbol: 📐, name: Design,               criteria: A model and sufficient tests exist }
+-  - { key: implementation, symbol: 🧱, name: Implementation,       criteria: "Artifacts suffice for unit, integration and validation tests" }
+-  - { key: unit,           symbol: 📏, name: Unit test,            criteria: All prescribed tests pass }
+-  - { key: integrate,      symbol: 🔗, name: Integration,          criteria: Assembled with neighbouring components }
+-  - { key: validate,       symbol: 🌍, name: Validation,           criteria: Passes user and field tests }
+-  - { key: release,        symbol: 🚀, name: Release,              criteria: All variants documented and approved }
++  - key: undefined
++    symbol: ❔
++    name: Undefined
++    criteria: No one has started work on the definition
++    risk: None; the gate records a need and retires no risk
++
++  - key: defined
++    symbol: 📝
++    name: Defined
++    criteria: Title, description, assignee and references define the outcome
++    risk: Nobody agrees what the task delivers, why, or who answers for it
++    conditions:
++      - The title is a noun phrase that names the main artefact the task delivers or the property it achieves
++      - The title is short enough to recognise at a glance and specific enough to tell the task apart from every other task in the project
++      - The description states the outcome, its purpose and its scope, including what lies outside it, well enough that an informed domain expert can specify the mockup and the functional prototype
++      - The assignee answers for all the task's work, doing it or delegating it through the task's junctions
++      - The references cite every applicable historical precedent, requirement, design pattern and technical constraint
++      - The junctions record each gate that does not apply and each gate the task hands to a subproject
++      - The requirements name every task whose result this task needs
++    guidance:
++      - The description states the outcome, not the method; detail that belongs to the design binds the solution too early
++      - Revising an authorised task returns it to proposed (README.md#proposed-and-authorised-tasks), so a definition that has to change often was not ready
++      - A task with no applicable reference carries none; the condition asks for every reference that applies, not for at least one
++
++  - key: mockup
++    symbol: 📌
++    name: Mockup
++    criteria: A mockup conveys the outcome and its essential trade-offs
++    risk: The task delivers the wrong outcome, one its users or neighbouring tasks do not want
++    conditions:
++      - The mockup depicts each aspect of the outcome that its users or neighbouring tasks might not accept, among its appearance, its function as they would experience it, and its interfaces with their outcomes
++      - The mockup puts the task's essential trade-offs before an informed analyst, in whatever medium conveys them most cheaply and quickly
++      - Deliberation over the mockup settles, or explicitly defers, each trade-off it raises
++      - The mockup claims nothing about feasibility; whatever technology it uses, it is no evidence for the functional prototype gate
++    guidance:
++      - The mockup omits the aspects nobody doubts; depicting them costs time and settles nothing
++      - The mockup exists to provoke deliberation and explore the solution space cheaply; its value lies in the discussion, not in its fidelity
++      - A person might use hand-drawn sketches, scale or toy physical models, or altered screenshots of incumbent solutions
++      - An agent may use sophisticated media, or the eventual implementation technology, where that conveys the mockup's goals most expediently
++      - 'The mockup is scaffolding; the project does not maintain it after the gate, and later decisions live in the design (Parnas and Clements, "A Rational Design Process: How and Why to Fake It", 1986)'
++      - More fidelity answers more questions, but it costs time and anchors the discussion on one solution
++
++  - key: function
++    symbol: 🔧
++    name: Functional prototype
++    criteria: A technical demonstration of function exists
++    risk: The chosen technology cannot achieve the required function
++    conditions:
++      - The demonstration uses the specific technology the task's eventual solution employs
++      - The demonstration proves that this technology achieves each functional requirement the definition and the mockup settle
++      - The demonstration runs on at least one representative execution environment or target
++      - The tests prove the specified function and no more; they leave the full range of inputs, environments and failure modes to the design gate
++      - The contributor records the technology choice and each unknown the demonstration leaves open, where the design's contributor finds them
++    guidance:
++      - A narrow prototype retires feasibility risk quickly and leaves coverage risk to the design; a broad one delays the evidence
++      - The prototype may be discarded; the design need not grow from its code
++      - A project that must prove physical properties follows this gate with the performance or reliability gate
++
++  - key: design
++    symbol: 📐
++    name: Design
++    criteria: A model and sufficient tests exist
++    risk: The solution does not hold across every environment, input and interface, or its parts do not compose
++    conditions:
++      - The design defines every execution environment, target and peripheral hardware configuration the solution supports
++      - The design models the composite system's function and performance well enough to implement from
++      - The design enumerates the input combinations and failure modes the functional prototype deferred, and states the intended behaviour for each
++      - The design defines every system and integration test of function and performance, each traceable to a requirement or to the model
++      - The design defines the field evaluation criteria that the validation gate applies
++      - The design identifies and references every externally sourced component
++      - The design specifies, or references the specification of, every component interface completely
++    guidance:
++      - Sufficient means a reviewer can derive the implementation and its tests without making a further design decision
++      - Completeness costs time before implementation; a gap left here surfaces as rework during integration, where it costs most
++
++  - key: implementation
++    symbol: 🧱
++    name: Implementation
++    criteria: Artefacts suffice for unit, integration and validation tests
++    risk: The solution cannot be built as designed, completely and repeatably
++    conditions:
++      - Every locally developed component is complete; no placeholder stands in for designed function
++      - Every externally sourced component is pinned to a version and referenced
++      - The build produces the artefacts from version-controlled sources, and repeating it from the same sources produces equivalent artefacts
++      - The contributor defines the unit tests for every locally developed component and the tests the project relies on for each externally sourced component
++    guidance:
++      - A departure from the design returns to the design gate rather than living only in the code
++      - Unit tests defined here follow the code's structure; tests defined at the design gate would constrain that structure earlier
++
++  - key: unit
++    symbol: 📏
++    name: Unit test
++    criteria: All prescribed unit tests pass
++    risk: A component does not meet its own specification
++    conditions:
++      - Every defined unit test passes in every execution environment, target and hardware configuration the design defines
++      - Every defined unit test runs; the reviewer accepts each one skipped, disabled or waived
++      - The tests run against the artefacts and pinned versions the implementation gate produced
++    guidance:
++      - A configuration left untested here moves its risk to integration
++
++  - key: integrate
++    symbol: 🔗
++    name: Integration
++    criteria: Assembled with neighbouring components
++    risk: Components that work alone fail together, or the assembled system departs from the design's model
++    conditions:
++      - The assembly includes the neighbouring tasks' outcomes at the versions the project fixes
++      - Every system and integration test of function and performance passes in every execution environment, target and hardware configuration the design defines
++      - Measured performance agrees with the design's model, or the design records the difference
++      - The field evaluation is ready; its conditions, use cases, sites and evaluators are arranged
++    guidance:
++      - Integrating early and often finds interaction faults cheaply but costs churn; integrating once finds them late
++
++  - key: validate
++    symbol: 🌍
++    name: Validation
++    criteria: Passes user and field tests
++    risk: The verified solution does not serve its users' needs under real conditions
++    conditions:
++      - Every field evaluation criterion passes under its specified conditions and use cases
++      - Representative users or operators, not only the contributors, carry out or witness the evaluation
++      - The evaluated artefacts are the release candidate, identified by version
++      - The contributor fixes and re-verifies each defect the evaluation finds, or the reviewer accepts it as a known issue
++    guidance:
++      - Verification asks whether the solution meets its specification; validation asks whether the specification meets the need
++      - Each condition or use case left out of the field evaluation is a risk the release accepts
++
++  - key: release
++    symbol: 🚀
++    name: Release
++    criteria: All variants documented and approved
++    risk: The delivered solution cannot be identified, reproduced, supported or traced to its approval
++    conditions:
++      - The documentation describes every released variant, and the release's approver approves each
++      - The released artefacts are exactly the validated ones, identified by version and digest
++      - The project documents every source repository and secures it against loss and unauthorised change
++      - The project documents every build configuration and workflow and keeps them under version control, so that an authorised party can rebuild each variant
++      - The release states its known issues, its limitations, the licences of its own and its externally sourced components, and how users report defects
++    guidance:
++      - Each approval step protects users and delays them; the project sets the controls the outcome's risk warrants
+ 
+ states:
+   - { key: undefined, symbol: ⚪, severity: 0, synopsis: The work has not yet been defined }
+@@ -200,11 +388,29 @@ reasons:
+   - { key: review,     symbol: 👓, synopsis: The work waits for its reviewer }
+ ```
+ 
+-**Physical gates.** A project whose deliverable has physical properties to prove, such as a circuit's power budget, a structure's load or a component's service life, adds either or both of these gates after `function`. Each proves a target in a prototype before design commits to it. A software project leaves them out, and a task that needs neither sets `{ applies: false }` at the gate.
++### The physical gates
++
++A project whose deliverable has physical properties to prove, such as a circuit's power budget, a structure's load or a component's service life, adds either or both of these gates after `function`. Each proves a target in a prototype before design commits to it. A software project leaves them out, and a task that needs neither sets `{ applies: false }` at the gate. A project that adds one copies its entry whole into `gates`, after the `function` entry of the software gate set.
+ 
+ ```yaml
+-  - { key: performance,    symbol: ⚡, name: Performance prototype, criteria: Target performance shown in the deliverable's technology }
+-  - { key: reliability,    symbol: ⚓, name: Reliability prototype, criteria: Target reliability shown in the fundamental technology }
++  - key: performance
++    symbol: ⚡
++    name: Performance prototype
++    criteria: Target performance shown in the deliverable's technology
++    risk: The deliverable's technology cannot reach the target performance
++    conditions:
++      - The task states each performance target as a quantity with its conditions
++      - A prototype built in the deliverable's technology meets each target under those conditions
++      - The contributor records the measured margin against each target
++  - key: reliability
++    symbol: ⚓
++    name: Reliability prototype
++    criteria: Target reliability shown in the fundamental technology
++    risk: The fundamental technology cannot reach the target reliability
++    conditions:
++      - The task states each reliability target, such as a failure rate or a service life, with its conditions
++      - Test, accelerated life test or analysis of the fundamental technology shows each target met
++      - The contributor records the evidence and its confidence
+ ```
+ 
+ ## `agents.yaml`

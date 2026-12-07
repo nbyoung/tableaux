@@ -1,0 +1,44 @@
+# expected.yaml : the history crosses the raise to language 0.5.0. At the tip, C3, the design
+# gate reads with its risk, conditions and guidance. At the branch before, whose tip is C2, the
+# same gate reads by its criteria alone, since a tool reads gates.yaml and version.yaml at the
+# commit in view. pat's status at design, recorded at C2 under the earlier gates, stands at the
+# tip as recorded: no rule reads a condition, and C3 is no event of b2c9.
+entry: gate-conditions-raised
+language: 0.5.0
+valid: true
+findings: []
+
+owner: olive@example.org
+root: "e4a1"
+
+gates:
+  - { key: undefined, criteria: No one has started work on the definition }
+  - { key: defined,   criteria: "Title, description, assignee and references exist" }
+  - key: design
+    criteria: A model and sufficient tests exist
+    risk: The solution does not hold across every environment, input and interface, or its parts do not compose
+    conditions:
+      - The design models the composite system's function and performance well enough to implement from
+    guidance:
+      - Sufficient means a reviewer can derive the implementation and its tests without making a further design decision
+  - { key: release,   criteria: All variants documented and approved }
+
+tasks:
+  "b2c9":
+    parent: "e4a1"
+    authorities: [olive@example.org]
+    authorisation: { state: authorised, commit: C1, by: olive@example.org }
+    status: { gate: design, state: nominal, note: The design is written, date: 2026-09-02, recorder: pat@example.org, commit: C2 }
+    events:
+      - { date: 2026-09-01, commit: C1, by: olive@example.org, task: "b2c9", event: task }
+      - { date: 2026-09-01, commit: C1, by: olive@example.org, task: "b2c9", event: status, gate: defined, state: nominal }
+      - { date: 2026-09-02, commit: C2, by: pat@example.org, task: "b2c9", event: status, gate: design, state: nominal, note: The design is written }
+
+refs:
+  before:
+    commit: C2
+    gates:
+      - { key: undefined, criteria: No one has started work on the definition }
+      - { key: defined,   criteria: "Title, description, assignee and references exist" }
+      - { key: design,    criteria: A model and sufficient tests exist }
+      - { key: release,   criteria: All variants documented and approved }
