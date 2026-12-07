@@ -21,10 +21,13 @@ properties:
       required: [key, symbol, name, criteria]
       additionalProperties: false
       properties:
-        key:      { $ref: "#/$defs/key" }
-        symbol:   { $ref: "#/$defs/symbol" }
-        name:     { type: string, minLength: 1 }
-        criteria: { type: string, minLength: 1 }
+        key:        { $ref: "#/$defs/key" }
+        symbol:     { $ref: "#/$defs/symbol" }
+        name:       { type: string, minLength: 1 }
+        criteria:   { type: string, minLength: 1 }
+        risk:       { type: string, minLength: 1 }
+        conditions: { type: array, minItems: 1, items: { type: string, minLength: 1 } }
+        guidance:   { type: array, minItems: 1, items: { type: string, minLength: 1 } }
   states:
     type: array
     minItems: 2

@@ -1,0 +1,10 @@
+# expected.yaml : version.yaml states 0.4.0, and three gates each state one field that language
+# 0.5.0 introduces: defined a risk, design conditions, release guidance. A project before 0.5.0
+# states none of them, so each gate is malformed, as a tool of language 0.4 reads it.
+entry: gates-conditions-before-language
+language: 0.5.0
+valid: false
+findings:
+  - { rule: G4, severity: error, file: gates.yaml, gate: defined }
+  - { rule: G4, severity: error, file: gates.yaml, gate: design }
+  - { rule: G4, severity: error, file: gates.yaml, gate: release }

@@ -1,0 +1,40 @@
+# expected.yaml : a project at language 0.5.0 whose gates state the optional fields in every
+# combination: undefined a risk alone, defined its criteria alone on one line, design all three,
+# release conditions alone. A tool derives each gate with the fields it states and no other, in
+# the file's order; the third condition of design holds a colon and a space and stands in quotes,
+# so it reads as one string. Nothing else changes: no rule reads a condition.
+entry: gate-conditions
+language: 0.5.0
+valid: true
+findings: []
+
+owner: olive@example.org
+root: "e4a1"
+count: { tasks: 2, leaves: 1 }
+
+gates:
+  - key: undefined
+    criteria: No one has started work on the definition
+    risk: None; the gate records a need and retires no risk
+  - key: defined
+    criteria: Title, description, assignee and references define the outcome
+  - key: design
+    criteria: A model and sufficient tests exist
+    risk: The solution does not hold across every environment, input and interface, or its parts do not compose
+    conditions:
+      - The design models the composite system's function and performance well enough to implement from
+      - The design defines the field evaluation criteria that the validation gate applies
+      - 'The design names its sources: every externally sourced component, identified and referenced'
+    guidance:
+      - Sufficient means a reviewer can derive the implementation and its tests without making a further design decision
+  - key: release
+    criteria: All variants documented and approved
+    conditions:
+      - The released artefacts are exactly the validated ones, identified by version and digest
+
+tasks:
+  "b2c9":
+    parent: "e4a1"
+    authorities: [olive@example.org]
+    applicable: [undefined, defined, design, release]
+    status: { gate: defined, state: nominal, date: 2026-09-01, recorder: olive@example.org, commit: only }

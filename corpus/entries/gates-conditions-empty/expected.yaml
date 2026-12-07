@@ -1,0 +1,7 @@
+# expected.yaml : the design gate states conditions as an empty list. A gate with nothing to
+# list leaves the field out.
+entry: gates-conditions-empty
+language: 0.5.0
+valid: false
+findings:
+  - { rule: G4, severity: error, file: gates.yaml, gate: design }

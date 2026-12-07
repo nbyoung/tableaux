@@ -1,6 +1,6 @@
 #!/bin/sh
 # Check that the files in schemas/ agree with the schema blocks in SYNTAX.md
-# and that schemas/version.yaml agrees with the project's own version.yaml.
+# and that schemas/version.yaml accepts the project's own version.yaml.
 #
 # Needs POSIX sh, awk, cmp, diff and mktemp. Exits 0 when everything agrees
 # and 1 otherwise, naming each file that drifts.
@@ -79,8 +79,10 @@ for file in "$here"/*.schema.yaml; do
   fi
 done
 
-# The language version the schemas define must be the version this
-# repository's own project follows, since the project dog-foods the language.
+# The language version the schemas define must accept the version this
+# repository's own project follows, since the project dog-foods the language:
+# the same major version, and a minor version no later than the schemas'
+# (README.md#version). The project raises its own version after the tools do.
 version() { awk '$1 == "tableaux:" { v = $2; gsub(/"/, "", v); print v }' "$1"; }
 schema_version=$(version "$here/version.yaml")
 project_version=$(version "$root/.tableaux/version.yaml")
@@ -88,10 +90,19 @@ case $schema_version in
   *.*.*) echo "ok: schemas/version.yaml states $schema_version" ;;
   *) echo "bad: schemas/version.yaml states no major.minor.patch version"; status=1 ;;
 esac
-if [ "$schema_version" != "$project_version" ]; then
-  echo "drift: schemas/version.yaml states $schema_version but .tableaux/version.yaml states $project_version"
-  status=1
-fi
+major() { echo "${1%%.*}"; }
+minor() { m=${1#*.}; echo "${m%%.*}"; }
+case $project_version in
+  *.*.*)
+    if [ "$(major "$schema_version")" != "$(major "$project_version")" ] ||
+       [ "$(minor "$project_version")" -gt "$(minor "$schema_version")" ]; then
+      echo "drift: schemas/version.yaml states $schema_version and does not accept $project_version, which .tableaux/version.yaml states"
+      status=1
+    else
+      echo "ok: schemas/version.yaml accepts $project_version, which .tableaux/version.yaml states"
+    fi ;;
+  *) echo "bad: .tableaux/version.yaml states no major.minor.patch version"; status=1 ;;
+esac
 
 echo "$found schema files checked"
 exit $status
