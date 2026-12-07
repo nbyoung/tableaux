@@ -1,0 +1,34 @@
+# gates.yaml : the base gate set at language 0.5.0, each gate in another form
+gates:
+  - key: undefined
+    symbol: ❔
+    name: Undefined
+    criteria: No one has started work on the definition
+    risk: None; the gate records a need and retires no risk
+  - { key: defined,   symbol: 📝, name: Defined,   criteria: "Title, description, assignee and references define the outcome" }
+  - key: design
+    symbol: 📐
+    name: Design
+    criteria: A model and sufficient tests exist
+    risk: The solution does not hold across every environment, input and interface, or its parts do not compose
+    conditions:
+      - The design models the composite system's function and performance well enough to implement from
+      - The design defines the field evaluation criteria that the validation gate applies
+      - 'The design names its sources: every externally sourced component, identified and referenced'
+    guidance:
+      - Sufficient means a reviewer can derive the implementation and its tests without making a further design decision
+  - key: release
+    symbol: 🚀
+    name: Release
+    criteria: All variants documented and approved
+    conditions:
+      - The released artefacts are exactly the validated ones, identified by version and digest
+
+states:
+  - { key: undefined, symbol: ⚪, severity: 0, synopsis: The work has not yet been defined }
+  - { key: nominal,   symbol: 🟢, severity: 1, synopsis: The work is proceeding as expected }
+  - { key: stalled,   symbol: 🔴, severity: 3, synopsis: Practically all progress has stalled }
+  - { key: complete,  symbol: ✅, severity: 0, synopsis: All deliverables satisfy their requirements }
+
+reasons:
+  - { key: blocked, symbol: ⛔, synopsis: An external resource is unavailable }

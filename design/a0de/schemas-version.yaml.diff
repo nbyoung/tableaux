@@ -1,0 +1,9 @@
+diff --git a/schemas/version.yaml b/schemas/version.yaml
+index f004c05..19320c2 100644
+--- a/schemas/version.yaml
++++ b/schemas/version.yaml
+@@ -1,3 +1,3 @@
+ # The version of the Tableaux language that the schemas beside this file
+ # define, in the form of a project's .tableaux/version.yaml.
+-tableaux: 0.4.0
++tableaux: 0.5.0

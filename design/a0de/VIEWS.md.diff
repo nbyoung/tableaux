@@ -1,0 +1,114 @@
+diff --git a/VIEWS.md b/VIEWS.md
+index 8509e0d..a2fccc0 100644
+--- a/VIEWS.md
++++ b/VIEWS.md
+@@ -26,7 +26,7 @@ A view shows nothing a tool does not derive from the project files and the Git h
+ 
+ | Fact                   | Content                                                                                                   | Defined in                                                                 |
+ |------------------------|-----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
+-| Gates                  | The gates, states and reasons in order, with symbols, criteria, severities and synopses; the reserved reason `review` | [README.md#gates](README.md#gates)                               |
++| Gates                  | The gates, states and reasons in order, with symbols, criteria, severities and synopses; each gate's risk, conditions and guidance, where it states them; the reserved reason `review` | [README.md#gates](README.md#gates)                               |
+ | Tree                   | The root, each task's parent and children, in display order: `order` ascending, then id                   | [README.md#tasks](README.md#tasks)                                          |
+ | Authorities            | The assignees of a task's ancestors, nearest first                                                        | [README.md#tasks](README.md#tasks)                                          |
+ | Resolved junctions     | Each task's junction at each gate: its kind and fields, and for each field the task whose entry supplies it, or the plain default | [README.md#junctions](README.md#junctions)                    |
+@@ -79,16 +79,16 @@ A tableau is the exception in a format that folds. Its rows are a tree a reader
+ 
+ **Question.** What do the columns and symbols mean?
+ 
+-**Roles.** Every role. A contributor reads the criteria of the gate they work at, an observer reads the legend beside a static export, and every other view links here.
++**Roles.** Every role. A contributor reads the criteria, the risk, the conditions and the guidance of the gate they work at, a reviewer reads the conditions they accept or refuse, an observer reads the legend beside a static export, and every other view links here.
+ 
+ **Data.** Gates. The language version and trunk from `version.yaml`. The junction marks, which belong to the method rather than to a project: 🧑 a person contributes, 🤖 an agent contributes, 👀 a reviewer accepts, 🪆 a subproject does the work, and — the gate does not apply. For one task, the junction references that expand a gate's criteria for it.
+ 
+-**Parameters.** ref: the gates as they stand at that commit. task: the criteria as that task's junction references expand them.
++**Parameters.** ref: the gates as they stand at that commit, each with the fields that commit's `gates.yaml` states. task: the criteria as that task's junction references expand them.
+ 
+ **Levels.**
+ 
+ - glance: the gates in order with symbol and name; the states with symbol and key; the reasons with symbol and key; the junction marks.
+-- detail: each gate's criteria, each state's severity and synopsis, each reason's synopsis, with the reserved meaning of `review`; for a task, the references that expand each gate.
++- detail: each gate's criteria, then its risk, its conditions and its guidance, each under its own name and only where the gate states it; each state's severity and synopsis, each reason's synopsis, with the reserved meaning of `review`; for a task, the references that expand each gate.
+ - provenance: the language version, and the commit that last changed `gates.yaml` and `version.yaml`.
+ 
+ **Example.** This project's `gates.yaml` is the software gate set SYNTAX.md shows.
+@@ -98,6 +98,19 @@ A tableau is the exception in a format that folds. Its rows are a tree a reader
+ 
+ States ⚪ undefined 0 · 🟢 nominal 1 · 🟡 at_risk 2 · 🔴 stalled 3 · ✅ complete 0. Reasons 🪫 overloaded · ⛔ blocked · 👓 review. At detail, 📐 reads "A model and sufficient tests exist"; a task under the Method branch reads the gate as its parent `bc63` describes it, an outline with examples, which the task definition shows. 👓 beside a state says the contributor has handed the next junction's work to its reviewer; 👀 in a cell says a reviewer accepts the work there.
+ 
++The example's commit states each gate by its criteria alone, so its detail shows nothing more. A project that copies the software gate set of language 0.5.0 ([SYNTAX.md](SYNTAX.md#the-software-gate-set)) reads 📏 at detail as:
++
++```
++📏 unit  Unit test: All prescribed unit tests pass
++Risk        A component does not meet its own specification
++Conditions  1. Every defined unit test passes in every execution environment, target and hardware configuration the design defines
++            2. Every defined unit test runs; the reviewer accepts each one skipped, disabled or waived
++            3. The tests run against the artefacts and pinned versions the implementation gate produced
++Guidance    A configuration left untested here moves its risk to integration
++```
++
++A view that gives a gate one line keeps the criteria there: the tableaux, the glance of every view, and any table that lists the gates one to a row. The conditions stand in the order the file gives them in every view, so a reviewer names one by its place.
++
+ ## Task definition
+ 
+ **Question.** What is this task and where does it stand?
+@@ -210,7 +223,7 @@ Reviews come first because each one unblocks other people's work; within a kind,
+ **Levels.**
+ 
+ - glance: one line per item: its kind, task, gate, and for an agent the model.
+-- detail: each item with the gate's criteria, the junction's references, the requirement texts and conditions, the status with its note, the reviewer.
++- detail: each item with the gate's criteria, the junction's references, the requirement texts and conditions, the status with its note, the reviewer; a review owed, work ready and work waiting add the risk, the conditions and the guidance of the gate the work reaches, where the gate states them; an authorisation owed adds those of the definition gate, the first gate after `undefined`, whatever gate the task's status names, since the authorisation reviews the definition ([README.md#junctions](README.md#junctions)); and a reaffirmation keeps the criteria alone, since the work at its gate is done.
+ - provenance, as the brief: one item, written to stand alone, with the commit the agent makes when done and the commands that reproduce the view.
+ 
+ **Example.** For noreply@anthropic.com on `main`, at glance:
+@@ -229,11 +242,27 @@ Reviews come first because each one unblocks other people's work; within a kind,
+ 
+ The owner's queue is empty until this design hands off, when it reads one review owed: `e9c6` at design.
+ 
++That queue reads a commit whose gates state their criteria alone. Under the software gate set of language 0.5.0, an authorisation owed for a proposed task that stands at `undefined` reads at detail, in content:
++
++```
++Authorisation owed  a0de Gate conditions
++Gate                ❔ undefined: No one has started work on the definition
++Authorises          📝 defined: Title, description, assignee and references define the outcome
++Risk                Nobody agrees what the task delivers, why, or who answers for it
++Conditions          1. The title is a noun phrase that names the main artefact the task delivers or the property it achieves
++                    2. The title is short enough to recognise at a glance and specific enough to tell the task apart from every other task in the project
++                    … five more
++Guidance            - The description states the outcome, not the method; detail that belongs to the design binds the solution too early
++                    … two more
++```
++
++The item's gate is the one the status names, and it keeps its criteria. The fields are the definition gate's, under that gate's own line, at whatever gate the task stands: they are what the authority checks. The detail writes every condition; the example folds for length.
++
+ ### The brief
+ 
+ A brief is the queue's provenance level for one item, written so that an agent starts from it alone. It holds, in order:
+ 
+-1. The item: the task's id and title, the gate, its criteria, and the junction resolved: contributor, `model`, reviewer, and the task whose entry supplies each.
++1. The item: the task's id and title, the gate, its criteria, then its risk, its conditions and its guidance where the gate states them, and the junction resolved: contributor, `model`, reviewer, and the task whose entry supplies each. The brief names the conditions as what the reviewer accepts or refuses and the guidance as advice that binds no one, so the agent and the reviewer read the gate alike.
+ 2. The task: its description and references, its parent chain by title, and the description of the task whose entry supplies the contributor, since that entry is what sends the work to this agent.
+ 3. The requirements with their texts and conditions, a cross-project one with its `url`, `id` and the commit it reads, and the dependents this junction unblocks.
+ 4. The status with its note, date and recorder.
+@@ -273,6 +302,22 @@ The reviewer passes the gate with a commit carrying: Reviewed: e9c6 design
+ Reproduce: tabloio queue --person noreply@anthropic.com --brief e9c6 design
+ ```
+ 
++That brief reads a commit whose gates state their criteria alone. Under the software gate set of language 0.5.0, its gate part reads:
++
++```
++Gate         📐 design: A model and sufficient tests exist
++Risk         The solution does not hold across every environment, input and interface, or its parts do not compose
++Conditions   the reviewer accepts or refuses each
++  1. The design defines every execution environment, target and peripheral hardware configuration the solution supports
++  2. The design models the composite system's function and performance well enough to implement from
++  … five more
++Guidance     advice; it binds no one
++  - Sufficient means a reviewer can derive the implementation and its tests without making a further design decision
++  - Completeness costs time before implementation; a gap left here surfaces as rework during integration, where it costs most
++```
++
++A brief writes every condition; the example folds five for length.
++
+ ## Work-blockage tree
+ 
+ **Question.** What waits on what?

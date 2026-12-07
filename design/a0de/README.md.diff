@@ -1,0 +1,38 @@
+diff --git a/README.md b/README.md
+index 6b00172..459665f 100644
+--- a/README.md
++++ b/README.md
+@@ -71,11 +71,11 @@ The owner is the root task's assignee ([Roles](#roles)). No command starts a pro
+ - `version.yaml` names the language version and the trunk:
+ 
+   ```yaml
+-  tableaux: 0.4.0
++  tableaux: 0.5.0
+   trunk: main
+   ```
+ 
+-- `gates.yaml` copies the software gate set from [SYNTAX.md](SYNTAX.md#gatesyaml). A project whose deliverable has physical properties to prove adds the performance or reliability gate there.
++- `gates.yaml` copies the software gate set from [SYNTAX.md](SYNTAX.md#the-software-gate-set). A project whose deliverable has physical properties to prove adds the performance or reliability gate from [the physical gates](SYNTAX.md#the-physical-gates) there.
+ - `tasks/<id>.yaml` holds the root task, under four random hexadecimal digits that `openssl rand -hex 2` gives. Its assignee is the owner's email:
+ 
+   ```yaml
+@@ -99,7 +99,7 @@ The **trunk** is the branch on which the project accepts tasks and statuses: aut
+ `version.yaml` names the semantic version of the Tableaux language that every other file in the project follows:
+ 
+ - **major** changes when a file's syntax changes incompatibly;
+-- **minor** changes when a file or field appears that older content still satisfies;
++- **minor** changes when a file or field appears that older content still satisfies, as a gate's `risk`, `conditions` and `guidance` do at 0.5.0 ([Gates](#gates));
+ - **patch** changes when only meaning is clarified.
+ 
+ A tool accepts a project whose major version equals its own and whose minor version does not exceed it. While the language is under development the major version is `0`. Each additional structural dimension raises the minor version.
+@@ -110,6 +110,10 @@ A subproject follows its parent's language. A validator warns of a project that
+ 
+ `gates.yaml` defines the ordered gates every task passes through, the states a task takes with respect to its current gate, and the reasons that explain a state. The first gate is always `undefined`. The states always include `undefined`, the state of a task at the `undefined` gate, and `complete`, the state of a task at its last applicable gate, both with severity 0 so that roll-up sets them aside. A `gates.yaml` that lacks either, or gives either another severity, is one a tool cannot use: a validator rejects it, and a tool derives no status from it and gives no view, as for gates that do not start at `undefined`. The status dimension records which gate and state a task occupies. The reason key `review` is reserved: a project need not define it, but one that does gives it one meaning, that the contributor has handed the next junction's work to its reviewer ([Status](#status)), and the views read it so. Its symbol is 👓 by convention, since 👀 marks the reviewer.
+ 
++A gate states what completes it in up to four fields. `criteria` is the one-line summary: every gate states it and every view shows it. `risk` names the dominant risk the gate retires. `conditions` lists the statements a reviewer checks to accept the gate's work, each one a statement the reviewer can accept or refuse, and `criteria` summarises them. `guidance` lists advice and examples that inform the work and bind no one. The conditions bind the review: the reviewer accepts or refuses the work at the gate on them, and refuses no work for a departure from the guidance. A gate that states no conditions leaves its `criteria` as all its reviewer reads. A junction's references still expand the gate's criteria for one task ([Junctions](#junctions)). The method records the reviewer's acceptance of the gate ([Status](#status)) and no verdict on one condition, and no rule reads a condition, so a status stays as valid as it was when its gate's conditions change.
++
++`risk`, `conditions` and `guidance` are optional, and they belong to the language from 0.5.0. A project whose `version.yaml` states an earlier language states none of them: a validator rejects a gate there that states one, and a tool reads that gate by its `criteria` alone. A tool reads `gates.yaml` at each commit, as it reads the version there, so a view of a commit before the project raised its language shows each gate as that commit states it.
++
+ ## Tasks
+ 
+ Each task is one file, `tasks/<id>.yaml`, whose name is the task's id. Git then attributes the task's history, blame and conflicts to that file alone, and a contributor creates or revises a task with an ordinary commit.
