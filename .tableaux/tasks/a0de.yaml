@@ -1,0 +1,29 @@
+title: Gate conditions
+description: >
+  The gate definition at language 0.5.0. A gate's one-line criteria cannot
+  carry the risk the gate retires or the statements its reviewer accepts or
+  refuses, so criteria stays the summary every view shows and three optional
+  fields join it: risk, the one risk the gate retires; conditions, the
+  statements a reviewer accepts or refuses; and guidance, advice that binds
+  no review. SYNTAX.md defines the fields and recommends a refined software
+  gate set and conditions for the physical gates; VIEWS.md states which views
+  show the fields; the schema file and the corpus fix them for a conforming
+  tool, and a validator refuses them in a project before 0.5.0. Keyed
+  conditions, F27 and each project's adoption of the set lie outside the
+  task.
+assignee: nbyoung@nbyoung.com
+references:
+  - { url: PLAN.md#findings, text: "F29, criteria that one line cannot carry" }
+  - { url: SYNTAX.md#gatesyaml, text: "The gate definition and the software gate set at 0.4.0" }
+  - { url: README.md#gates, text: "The gates" }
+  - { url: VIEWS.md#gate-definition, text: "The gate definition view" }
+  - { url: VIEWS.md#the-brief, text: "The agent brief, which quotes a gate's criteria" }
+  - { url: schemas/gates.schema.yaml, text: "The gate schema" }
+  - { url: design/7166.md, text: "The precedent: a language change through design, implementation and validate" }
+junctions:
+  mockup:    { applies: false }
+  function:  { applies: false }
+  implementation: { contributor: noreply@anthropic.com, model: claude-opus, reviewer: nbyoung@nbyoung.com }
+  unit:      { applies: false }
+  integrate: { applies: false }
+parent: { id: "bc63", order: 9 }
