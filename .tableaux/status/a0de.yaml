@@ -1,3 +1,4 @@
 gate: design
 state: nominal
-note: design/a0de.md with the owner's decisions of 2026-12-07 settles F29; the implementation lands it in the method's texts, the schemas and the corpus at 0.5.0
+reason: review
+note: the text stands on wave/a0de-impl at 0.5.0 and awaits the owner's review at implementation; the umbrella raises its own version at T8
