@@ -1,15 +1,15 @@
 # Design a0de: Gate conditions
 
-This design places the owner's rulings of 2026-12-06 on a gate's criteria (F29, [PLAN.md](../PLAN.md#findings)) in the method's texts. The rulings S1 to S4 and C1 to C9 and their normative text, Part A of `tmp/GateCriteriaPlan.md`, fix the substance, and the design reopens none of it. It decides form: where each part lands, which rule refuses the fields before 0.5.0, what each view shows, and which corpus entries prove it.
+This design places the owner's rulings of 2026-12-06 on a gate's criteria (F29, [PLAN.md](../PLAN.md#findings)) in the method's texts. The owner reviewed it on 2026-12-07, and it carries the fifteen rulings of that review. The rulings S1 to S4 and C1 to C9 and their normative text, Part A of `tmp/GateCriteriaPlan.md`, fix the substance, and the design reopens none of it. It decides form: where each part lands, which rule refuses the fields before 0.5.0, what each view shows, and which corpus entries prove it.
 
 - **SYNTAX.md.** The schema and the fields table gain `risk`, `conditions` and `guidance`. A short example shows one gate in each form, and the software gate set and the physical gates move to sections of their own, the set under its risk ladder (decisions 1 and 2).
 - **README.md.** § Gates says what each field is, that the conditions bind the review and that the guidance binds no one. The minor-version bullet takes the three fields as its example (decisions 3 and 10).
-- **VIEWS.md.** The gate definition's detail, the queue's detail for work and reviews, and the brief show the fields. Every one-line place keeps `criteria` (decision 4).
+- **VIEWS.md.** The gate definition's detail, the queue's detail for work and reviews, and the brief show the fields, and an authorisation owed shows those of the definition gate. Every one-line place keeps `criteria` (decision 4).
 - **The schema.** `schemas/gates.schema.yaml` takes the fragment of A.0 unchanged.
 - **The version rule.** G4 covers it, with an amended sentence and no new id: a project before 0.5.0 states none of the three fields, and a tool reads such a gate by its `criteria` alone (decisions 5, 6 and 7).
 - **History.** The texts already say that a tool reads the files at the commit in view. One sentence in README.md and one clause in VIEWS.md name `gates.yaml`, and an entry fixes it (decision 8).
 - **The physical gates.** A.3 replaces the two one-liners, and a project copies an entry whole after `function`.
-- **Part A.** Four places in the ruled text need the owner's word (decisions 12 to 15). One of them is a fault of form that makes the set invalid as written, so the draft quotes one item and changes no word.
+- **Part A.** The owner corrects four places of the ruled text at this review (decisions 12 to 15), and Part A carries the corrections, so the drafts copy A.2 word for word.
 
 The language rises to **0.5.0**, a minor version, in one raise.
 
@@ -17,7 +17,7 @@ The language rises to **0.5.0**, a minor version, in one raise.
 |---|---|
 | [`a0de/SYNTAX.md.diff`](a0de/SYNTAX.md.diff) | The schema fragment, the fields rows, the short example, § The software gate set (A.1 and A.2), § The physical gates (A.3), the version example |
 | [`a0de/README.md.diff`](a0de/README.md.diff) | Two paragraphs in #gates, the example in #version, `0.5.0` and two anchors in #owners |
-| [`a0de/VIEWS.md.diff`](a0de/VIEWS.md.diff) | The Gates fact, the gate definition's roles, parameters, detail level and example, the queue's detail level, the brief's part 1 and example |
+| [`a0de/VIEWS.md.diff`](a0de/VIEWS.md.diff) | The Gates fact, the gate definition's roles, parameters, detail level and example, the queue's detail level and example, the brief's part 1 and example |
 | [`a0de/schemas-gates.schema.yaml.diff`](a0de/schemas-gates.schema.yaml.diff), [`a0de/schemas-version.yaml.diff`](a0de/schemas-version.yaml.diff) | The fragment of A.0, as `check.sh --write` copies it from SYNTAX.md; `0.5.0` |
 | [`a0de/schemas-check.sh.diff`](a0de/schemas-check.sh.diff), [`a0de/schemas-README.md.diff`](a0de/schemas-README.md.diff) | The schemas' version accepts the umbrella's own, and need not equal it (decision 11) |
 | [`a0de/corpus-RULES.md.diff`](a0de/corpus-RULES.md.diff) | The G4 row; the gates as a derived fact |
@@ -43,7 +43,7 @@ The heading "Examples" stays, so no anchor of the file moves. README.md#owners l
 
 **The risk ladder.** A.1 is ruled text that no row of the plan places. The design puts it above the set, since it says what the set encodes and where the physical gates sit, and README.md names no gate of any set. Its rows paraphrase six of A.2's `risk` lines, at `mockup`, `function`, `unit`, `integrate`, `validate` and `undefined`; both stand as ruled.
 
-**Departures from Part A's wording.** None in any word. Three in form: the fields table gains the Required column that SYNTAX.md's tables carry; the ladder gains the lead sentence "The set is a risk ladder."; and one guidance item of `mockup` stands in single quotes (decision 12).
+**Departures from Part A's wording.** None in any word: the set is Part A.2 as it stands after the owner's corrections of 2026-12-07 (decisions 12 to 15), its single quotes included. Two in form: the fields table gains the Required column that SYNTAX.md's tables carry, and the ladder gains the lead sentence "The set is a risk ladder."
 
 **What tablo does today.** `buildGating` reads four fields of a gate (`internal/load/build.go:39–47`) into `model.Gate` (`internal/model/model.go:70–73`), and the embedded schema gives G4 for any other (`internal/validate/schema.go:231`). **Change,** in tablo's `3d4f`: the embedded schema, the model and the Loader take the three fields.
 
@@ -76,28 +76,30 @@ It adds three consequences that the rulings imply and the texts need. A gate tha
 | View | Glance | Detail | Provenance |
 |---|---|---|---|
 | Gate definition | Unchanged: symbol and name | Each gate's criteria, then its risk, conditions and guidance, each under its own name and only where the gate states it | Unchanged |
-| Contributor work queue | Unchanged: kind, task, gate, model | A review owed, work ready and work waiting add the three fields of the gate the work reaches; an authorisation and a reaffirmation keep the criteria alone | The brief |
+| Contributor work queue | Unchanged: kind, task, gate, model | A review owed, work ready and work waiting add the three fields of the gate the work reaches; an authorisation owed adds those of the definition gate, the first gate after `undefined`, whatever gate its status names; a reaffirmation keeps the criteria alone | The brief |
 | The brief | | | Part 1 gives the criteria, then the three fields, and names the conditions as what the reviewer accepts or refuses and the guidance as advice that binds no one |
 
 Every other view is unchanged. The task definition shows a task's junctions and keeps each gate's criteria where a front end prints it. Authority delegation, task assignment and the work-blockage tree name gates by key. The two tableaux show symbols. The history shows a status's gate. The audit lists a G4 as it lists any finding. The Gates fact gains the fields, so every view's data carries them and the levels decide who shows them.
 
+**Why the definition gate.** An authorisation accepts the task's definition: README.md#junctions says "the definition stays this project's work and its authorisation reviews it" (line 148). The definition gate's conditions are therefore what the authority checks, at whatever gate the proposed task stands, and a task that a change returns to proposed at `design` owes the same check. The item keeps its own gate, the one its status names, with that gate's criteria. A reaffirmation confirms a status and reviews no work, so it keeps the criteria alone.
+
 The conditions keep the file's order in every view, so a reviewer names one by its place. Keyed conditions stay outside the task.
 
-**Examples.** The gate definition gains the `unit` gate at detail, and the brief gains the gate part of a `design` brief under the 0.5.0 set. Both stand beside the examples from `1b6916e`, whose gates state their criteria alone.
+**Examples.** The gate definition gains the `unit` gate at detail, the queue gains an authorisation owed at detail, with the `defined` gate's fields under the item's own gate, and the brief gains the gate part of a `design` brief under the 0.5.0 set. All three stand beside the examples from `1b6916e`, whose gates state their criteria alone.
 
 **The text change.** [`a0de/VIEWS.md.diff`](a0de/VIEWS.md.diff). The Levels table (line 73) stays: its "conditions" now covers a requirement's and a gate's, and both show at detail.
 
 **Stale mockups.** `docs/mockups/gates.md` and `gates.html` list each gate's criteria alone at detail. `docs/mockups/queue.md` and `queue.html` give the criteria alone in the detail and in the brief. They stay as drawn.
 
-**What tablo does today.** The legend that every view carries holds each gate's key, symbol, name and criteria (`view/shared.go:37–42`, `internal/views/shared.go:100`), and the brief's gate embeds it (`view/queue.go:83`). `envelope.schema.yaml` defines both (lines 435 and 863). A queue item names its gate by key: the next gate for a review, ready or waiting item, and the gate the status names for an authorisation or a reaffirmation (`view/queue.go:19`). **Change,** in `3d4f`: both gate definitions gain three optional members. The legend then carries every gate's fields, so a front end applies the queue's rule from the item's kind and tablo's queue needs no new member.
+**What tablo does today.** The legend that every view carries holds each gate's key, symbol, name and criteria (`view/shared.go:37–42`, `internal/views/shared.go:100`), and the brief's gate embeds it (`view/queue.go:83`). `envelope.schema.yaml` defines both (lines 435 and 863). A queue item names its gate by key: the next gate for a review, ready or waiting item, and the gate the status names for an authorisation or a reaffirmation (`view/queue.go:19`). **Change,** in `3d4f`: both gate definitions gain three optional members. The legend then carries every gate's fields in order, so a front end applies the queue's rule from the item's kind: for an authorisation it takes the entry of the first gate after `undefined` from the legend, and for a review, ready or waiting item the entry of the item's gate. tablo's queue needs no new member.
 
-**The alternative.** Show the fields on every queue item. An authorisation and a reaffirmation name the gate the task has passed, so the conditions there describe finished work.
+**The alternative.** Show on every queue item the fields of the gate the item names. An authorisation and a reaffirmation name the gate the task has reached, so the conditions there describe finished work, and the authority would miss the conditions of the definition it accepts.
 
 ## 4. `schemas/gates.schema.yaml`
 
 **The rule.** The file takes A.0's fragment unchanged: `risk` a non-empty string, `conditions` and `guidance` each a list of at least one non-empty string, all optional. [`a0de/schemas-gates.schema.yaml.diff`](a0de/schemas-gates.schema.yaml.diff) is what `sh schemas/check.sh --write` copies from the drafted SYNTAX.md.
 
-**Two consequences.** The schema rejects `conditions: []`, so a gate with nothing to list leaves the field out. It rejects an item that YAML reads as a mapping, which is how one item of A.2 fails as written (decision 12). The schema judges no version, so the version rule of section 5 belongs to the validator.
+**Two consequences.** The schema rejects `conditions: []`, so a gate with nothing to list leaves the field out. It rejects an item that YAML reads as a mapping, which is why one guidance item of `mockup` stands in single quotes (decision 12). The schema judges no version, so the version rule of section 5 belongs to the validator.
 
 ## 5. The version rule
 
@@ -114,7 +116,7 @@ The conditions keep the file's order in every view, so a reviewer names one by i
 
 The finding names `gates.yaml` and the gate. Each entry puts one deviation on a gate, as the corpus does elsewhere, so the corpus does not fix how many findings a gate with two faults draws.
 
-**The scope.** The rule covers the three gate fields and nothing else. The forms of 0.4.0 stay readable at every version, as `cdb0` reads them (decision 7).
+**The scope.** The rule covers the three gate fields and nothing else. The forms of 0.4.0 stay readable at every version, as `cdb0` reads them, and a new finding, F30, records that the texts state no general rule (decision 7).
 
 **What tablo does today.** A project at 0.4.0 whose gates state the fields draws G4 from the schema, one finding for each field: `gates-conditions-before-language` passes today. A project at 0.5.0 draws P4 and gives no view (`internal/model/version.go:13`). **Change,** in `3d4f`: `AcceptedMinor` becomes 5; a release `GateConditions = 0.5.0` joins `ModelTrailer` and `AgentIdentity` (`version.go:21–29`); `internal/validate` reports G4 for a gate that states a field while `Version.Before(GateConditions)`; and the views leave the fields out there.
 
@@ -148,10 +150,10 @@ The finding names `gates.yaml` and the gate. Each entry puts one deviation on a 
 
 | Task | Reads from this design |
 |---|---|
-| `3d4f` tablo, Language 0.5 | Section 4's schema, for its embedded copy. Section 5: minor 5, the release 0.5.0, G4's version reading and the criteria-alone reading before it. Section 3: the Gates fact, so both gate definitions of the envelope gain `risk`, `conditions` and `guidance` as optional members, absent where the gate states none. Section 6. The six entries, and the `gates` fact of `expected.yaml` at the top level and under `refs.<branch>`, which its conformance comparison must observe (`internal/conformance/compare_test.go:101`) |
-| `5b01` tabloio | Section 3: the gate definition's detail, the queue's detail by item kind, the brief's part 1 with its two labels, and the conditions in file order. The gates table and the queue line keep `criteria`. `gate-criteria-alone` is the project that prints as before |
-| `4a42` tableaud | Section 3, the same three places for the gate page, the queue's detail and the brief it renders from tabloio. The tableau and every glance keep `criteria` |
-| `04c3` tablotui | Section 3: the queue's detail pane by item kind, and the gate definition's detail where a pane shows it. The grid and the queue's list keep `criteria` |
+| `3d4f` tablo, Language 0.5 | Section 4's schema, for its embedded copy. Section 5: minor 5, the release 0.5.0, G4's version reading and the criteria-alone reading before it. Section 3: the Gates fact, so both gate definitions of the envelope gain `risk`, `conditions` and `guidance` as optional members, absent where the gate states none. The queue gains no member for an authorisation's definition gate: the legend holds it. Section 6. The six entries, and the `gates` fact of `expected.yaml` at the top level and under `refs.<branch>`, which its conformance comparison must observe (`internal/conformance/compare_test.go:101`) |
+| `5b01` tabloio | Section 3: the gate definition's detail, the queue's detail by item kind, the brief's part 1 with its two labels, and the conditions in file order. For an authorisation item it takes the definition gate's entry from the legend, the first gate after `undefined`, and prints its fields under that gate's line. The gates table and the queue line keep `criteria`. `gate-criteria-alone` is the project that prints as before |
+| `4a42` tableaud | Section 3, the same three places for the gate page, the queue's detail and the brief it renders from tabloio. An authorisation item's detail takes the definition gate's entry from the legend. The tableau and every glance keep `criteria` |
+| `04c3` tablotui | Section 3: the queue's detail pane by item kind, and the gate definition's detail where a pane shows it. For an authorisation item the pane takes the definition gate's entry from the legend. The grid and the queue's list keep `criteria` |
 
 ## Meeting points
 
@@ -159,7 +161,7 @@ No sibling works in this wave. Four neighbours read what the design fixes:
 
 - **F27** stays open: nothing authorises a change to `gates.yaml`. The design gives the conditions no author and no review of their own.
 - **F28** proposes a command that writes `gates.yaml`. It copies § The software gate set and § The physical gates, whose anchors are new.
-- **Each project's adoption** (plan T8, P6) copies the set. The copy source is SYNTAX.md once the implementation lands, not Part A.2 as written (decision 12).
+- **Each project's adoption** (plan T8, P6) copies the set. Part A.2 and SYNTAX.md's block agree word for word after decisions 12 to 15, so either source gives the same file.
 - **Parcelang's readings leaf** (plan § 5.3) reads the conditions one by one. The order of A.2 is the only name a condition has.
 
 ## Tests
@@ -180,7 +182,7 @@ No sibling works in this wave. Four neighbours read what the design fixes:
 - `sh corpus/build.sh` builds all 125 entries; `gate-conditions-raised` has three commits.
 - `python3 corpus/check.py`: "125 entries checked, 0 problems".
 - `sh schemas/check.sh`: six schema files agree with SYNTAX.md, and "schemas/version.yaml accepts 0.4.0, which .tableaux/version.yaml states". `python3 schemas/load.py`: no problem.
-- The drafted set validates against the drafted schema, alone and with both physical gates. Every string of it equals Part A.2's. A.2 as written fails at `gates.2.guidance.4`, a mapping.
+- The drafted set validates against the drafted schema, alone and with both physical gates. SYNTAX.md's block holds Part A.2's block character for character, as the plan states it on 2026-12-07, and A.3's likewise; every line of A.1 and of A.0's fragment stands in it too.
 - `go test -count=1 -run TestCorpus ./internal/conformance` with `TABLO_CORPUS` on the clone: four entries fail and 121 pass.
 
 | Entry | tablo today |
@@ -208,29 +210,33 @@ To read beneath the refusal, a scratch copy states 0.4.0 in the four failing ent
 
 **The plan.** The design finds four points:
 
-- **Part A.2 is not valid as written.** The fifth guidance item of `mockup` holds `Process: How`, so YAML reads the item as a mapping and G4 rejects the gate. The plan has T8 and P6 copy "Part A.2 verbatim" into 26 repositories. They copy SYNTAX.md's block instead, or Part A takes the quotes.
+- **Part A.2 was not valid as first written.** The fifth guidance item of `mockup` holds `Process: How`, so YAML read the item as a mapping and G4 rejected the gate. Part A takes the quotes at this review (decision 12), so T8 and P6 copy a valid set.
 - **`schemas/check.sh` holds the schemas and the umbrella at one version** (line 91). The plan raises the schemas at T2 and the umbrella at T8, and the snapshot action at `v0.2.0` cannot read 0.5.0 between them. The draft makes the check apply README.md#version's acceptance rule (decision 11).
 - **The plan's T1 row cites "A.4"** for the schema and the fields table. Part A has A.0 to A.3, and A.0 holds them.
 - **The umbrella's `gates.yaml` comment** says "The software gate set from SYNTAX.md". Between T2 and T8 it holds the set of 0.4.0.
 
 **Findings.** PLAN.md's F29 turns to: "Resolved at `a0de`'s design (*date*): SYNTAX.md defines `risk`, `conditions` and `guidance` and gives the refined set under its risk ladder, README.md#gates says that the conditions bind the review and the guidance binds no one, G4 rejects the fields before 0.5.0, and `gate-conditions`, `gate-criteria-alone` and `gate-conditions-raised` fix what a tool derives." F27 and F28 stay open.
 
+**A new finding.** The implementation adds F30 to PLAN.md#findings, after F29 (decision 7):
+
+> - **F30 Nothing says whether a project may state a form of a later language.** The texts do not say whether a project whose `version.yaml` states one language may state a form that a later language introduces. Language 0.5.0 refuses a gate's `risk`, `conditions` and `guidance` in a project before 0.5.0 (G4), while `tablo` reads the forms of 0.4.0 at every version (`cdb0`'s design, D1) and the corpus's base states 0.3.1 under entries that use them. A later task decides the general rule and whether the base rises. No task yet.
+
 **Left unresolved.** The word "condition" now names two things: a requirement's derived condition (README.md#tasks) and a gate's `conditions`. S1 rules the field's name, so the drafts write "a gate's conditions" and "requirement conditions" and rename nothing.
 
 ## Decisions at review
 
-1. **SYNTAX.md takes two new sections.** A short example of both forms stays under "Examples", and § The software gate set and § The physical gates each hold a block that copies whole. The alternative keeps the 142 lines of A.2 as the example.
-2. **The risk ladder lands in SYNTAX.md,** above the set. The alternative leaves A.1 in the plan's record, since each gate's `risk` restates its row.
-3. **README.md#gates states three consequences:** a gate with no conditions leaves its `criteria` as all its reviewer reads; the method records no verdict on one condition; and a status stays as valid as it was when the conditions change. The alternative states the four fields and stops.
-4. **The views' rule goes by view and level, and names no tool.** The gate definition's detail, the queue's detail for a review owed, work ready and work waiting, and the brief show the fields; an authorisation and a reaffirmation keep the criteria. The alternative shows the fields on every queue item.
-5. **G4 refuses the fields before 0.5.0,** as an error, with the amended sentence and README.md#gates as its source. The alternative is a new rule, G13.
-6. **A tool reads a gate of a project before 0.5.0 by its `criteria` alone,** beside the G4. The alternative shows the refused fields beside the error, as tablo reads 0.4.0's forms at every version.
-7. **The refusal covers the three gate fields alone.** The texts still do not say whether a project at 0.3.x may state a form of 0.4.0. The alternative is a general sentence in README.md#version, which makes errors of forms that tablo and the corpus's base accept today.
-8. **One sentence and one clause name `gates.yaml` at a past commit,** and `gate-conditions-raised` fixes the reading. The alternative adds nothing, since three sentences already imply it.
-9. **`expected.yaml` gains the `gates[]` fact,** at the top level and under `refs.<branch>`. The alternative leaves the fields to each tool's golden files, and the corpus then proves the refusal alone.
-10. **The language rises to 0.5.0,** and the minor bullet of README.md#version takes the fields as its example. The alternative leaves the bullet without one.
-11. **`schemas/check.sh` requires that the schemas' version accepts the umbrella's,** not that the two are equal. The alternative raises the umbrella's `version.yaml` in the implementation commit, which fails the snapshot workflow and `tablo validate` until the tools release.
-12. **Part A.2, `mockup`, guidance 5.** The draft writes the ruled words inside single quotes: `- 'The mockup is scaffolding; … (Parnas and Clements, "A Rational Design Process: How and Why to Fake It", 1986)'`. The alternative rewords the citation to hold no colon and a space.
-13. **Part A.2, `defined`, guidance 2.** The draft keeps "Revising an authorised task returns it to proposed (README.md#proposed-and-authorised-tasks), so a definition that has to change often was not ready". The link is relative, so in a project that copies the set it names that project's own README.md, and README.md says a change returns the task to proposed only when its author is no authority. The alternative reads "A change to an authorised task by anyone but one of its authorities returns it to proposed (the Tableaux README.md, Proposed and authorised tasks), so a definition that has to change often was not ready".
-14. **Part A.2, `release`, condition 1.** The draft keeps "the release's approver approves each". README.md#roles defines no approver, so a project names its own. The alternative reads "and the junction's reviewer, or its contributor where it has none, approves each".
-15. **Part A.2, `defined`, condition 6.** The draft keeps "The junctions record each gate that does not apply and each gate the task hands to a subproject". A task file states only the junctions that depart from what it inherits (README.md#junctions), so a reviewer who reads the condition by the file refuses a task whose parent exempts the gate. The alternative reads "The junctions, the task's own or those it inherits, record each gate that does not apply and each gate the task hands to a subproject".
+1. **SYNTAX.md takes two new sections.** A short example of both forms stays under "Examples", and § The software gate set and § The physical gates each hold a block that copies whole. The alternative keeps the 142 lines of A.2 as the example. Accepted by the owner on 2026-12-07, as stated.
+2. **The risk ladder lands in SYNTAX.md,** above the set. The alternative leaves A.1 in the plan's record, since each gate's `risk` restates its row. Accepted by the owner on 2026-12-07, as stated.
+3. **README.md#gates states three consequences:** a gate with no conditions leaves its `criteria` as all its reviewer reads; the method records no verdict on one condition; and a status stays as valid as it was when the conditions change. The alternative states the four fields and stops. Accepted by the owner on 2026-12-07, as stated.
+4. **The views' rule goes by view and level, and names no tool.** The gate definition's detail, the queue's detail for a review owed, work ready and work waiting, and the brief show the fields. The design drew an authorisation and a reaffirmation with the criteria alone; the alternative shows the fields on every queue item. Decided by the owner on 2026-12-07: in the queue at detail, an authorisation owed shows the `risk`, `conditions` and `guidance` of the definition gate, the first gate after `undefined`, whatever gate its status names, since the authorisation reviews the definition and the definition gate's conditions are what the authority checks. A reaffirmation keeps the criteria alone, and the rest stands as drafted.
+5. **G4 refuses the fields before 0.5.0,** as an error, with the amended sentence and README.md#gates as its source. The alternative is a new rule, G13. Accepted by the owner on 2026-12-07, as stated.
+6. **A tool reads a gate of a project before 0.5.0 by its `criteria` alone,** beside the G4. The alternative shows the refused fields beside the error, as tablo reads 0.4.0's forms at every version. Accepted by the owner on 2026-12-07, as stated.
+7. **The refusal covers the three gate fields alone.** The texts still do not say whether a project at 0.3.x may state a form of 0.4.0. The alternative is a general sentence in README.md#version, which makes errors of forms that tablo and the corpus's base accept today. Decided by the owner on 2026-12-07: the scope stands as drafted, and a finding records the gap: the implementation adds F30 to PLAN.md#findings, as the Implementation notes word it, and a later task decides the general rule and whether the base rises.
+8. **One sentence and one clause name `gates.yaml` at a past commit,** and `gate-conditions-raised` fixes the reading. The alternative adds nothing, since three sentences already imply it. Accepted by the owner on 2026-12-07, as stated.
+9. **`expected.yaml` gains the `gates[]` fact,** at the top level and under `refs.<branch>`. The alternative leaves the fields to each tool's golden files, and the corpus then proves the refusal alone. Accepted by the owner on 2026-12-07, as stated.
+10. **The language rises to 0.5.0,** and the minor bullet of README.md#version takes the fields as its example. The alternative leaves the bullet without one. Accepted by the owner on 2026-12-07, as stated.
+11. **`schemas/check.sh` requires that the schemas' version accepts the umbrella's,** not that the two are equal. The alternative raises the umbrella's `version.yaml` in the implementation commit, which fails the snapshot workflow and `tablo validate` until the tools release. Accepted by the owner on 2026-12-07, as stated; the umbrella raises its own version at T8.
+12. **Part A.2, `mockup`, guidance 5.** The draft writes the ruled words inside single quotes: `- 'The mockup is scaffolding; … (Parnas and Clements, "A Rational Design Process: How and Why to Fake It", 1986)'`. The alternative rewords the citation to hold no colon and a space. Accepted by the owner on 2026-12-07, as stated: no word changes, and Part A.2 carries the quotes.
+13. **Part A.2, `defined`, guidance 2.** The design kept "Revising an authorised task returns it to proposed (README.md#proposed-and-authorised-tasks), so a definition that has to change often was not ready" and raised two defects: the link is relative, so in a project that copies the set it names that project's own README.md, and README.md says a change returns the task to proposed only when its author is no authority. Decided by the owner on 2026-12-07, for the alternative: "A change to an authorised task by anyone but one of its authorities returns it to proposed (the Tableaux README.md, Proposed and authorised tasks), so a definition that has to change often was not ready". Part A.2 and the draft carry it.
+14. **Part A.2, `release`, condition 1.** The design kept "the release's approver approves each" and noted that README.md#roles defines no approver. Decided by the owner on 2026-12-07, for the alternative: "The documentation describes every released variant, and the junction's reviewer, or its contributor where it has none, approves each". Part A.2 and the draft carry it.
+15. **Part A.2, `defined`, condition 6.** The design kept "The junctions record each gate that does not apply and each gate the task hands to a subproject" and noted that a task file states only the junctions that depart from what it inherits (README.md#junctions), so a reviewer who reads the condition by the file refuses a task whose parent exempts the gate. Decided by the owner on 2026-12-07, for the alternative: "The junctions, the task's own or those it inherits, record each gate that does not apply and each gate the task hands to a subproject". Part A.2 and the draft carry it.

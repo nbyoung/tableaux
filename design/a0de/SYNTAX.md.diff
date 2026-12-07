@@ -138,11 +138,11 @@ index bb5630c..eaac951 100644
 +      - The description states the outcome, its purpose and its scope, including what lies outside it, well enough that an informed domain expert can specify the mockup and the functional prototype
 +      - The assignee answers for all the task's work, doing it or delegating it through the task's junctions
 +      - The references cite every applicable historical precedent, requirement, design pattern and technical constraint
-+      - The junctions record each gate that does not apply and each gate the task hands to a subproject
++      - The junctions, the task's own or those it inherits, record each gate that does not apply and each gate the task hands to a subproject
 +      - The requirements name every task whose result this task needs
 +    guidance:
 +      - The description states the outcome, not the method; detail that belongs to the design binds the solution too early
-+      - Revising an authorised task returns it to proposed (README.md#proposed-and-authorised-tasks), so a definition that has to change often was not ready
++      - A change to an authorised task by anyone but one of its authorities returns it to proposed (the Tableaux README.md, Proposed and authorised tasks), so a definition that has to change often was not ready
 +      - A task with no applicable reference carries none; the condition asks for every reference that applies, not for at least one
 +
 +  - key: mockup
@@ -255,7 +255,7 @@ index bb5630c..eaac951 100644
 +    criteria: All variants documented and approved
 +    risk: The delivered solution cannot be identified, reproduced, supported or traced to its approval
 +    conditions:
-+      - The documentation describes every released variant, and the release's approver approves each
++      - The documentation describes every released variant, and the junction's reviewer, or its contributor where it has none, approves each
 +      - The released artefacts are exactly the validated ones, identified by version and digest
 +      - The project documents every source repository and secures it against loss and unauthorised change
 +      - The project documents every build configuration and workflow and keeps them under version control, so that an authorised party can rebuild each variant

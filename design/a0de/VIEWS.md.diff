@@ -1,5 +1,5 @@
 diff --git a/VIEWS.md b/VIEWS.md
-index 8509e0d..559f9f3 100644
+index 8509e0d..a2fccc0 100644
 --- a/VIEWS.md
 +++ b/VIEWS.md
 @@ -26,7 +26,7 @@ A view shows nothing a tool does not derive from the project files and the Git h
@@ -56,11 +56,31 @@ index 8509e0d..559f9f3 100644
  
  - glance: one line per item: its kind, task, gate, and for an agent the model.
 -- detail: each item with the gate's criteria, the junction's references, the requirement texts and conditions, the status with its note, the reviewer.
-+- detail: each item with the gate's criteria, the junction's references, the requirement texts and conditions, the status with its note, the reviewer; a review owed, work ready and work waiting add the risk, the conditions and the guidance of the gate the work reaches, where the gate states them, and an authorisation and a reaffirmation keep the criteria alone, since the work at their gate is done.
++- detail: each item with the gate's criteria, the junction's references, the requirement texts and conditions, the status with its note, the reviewer; a review owed, work ready and work waiting add the risk, the conditions and the guidance of the gate the work reaches, where the gate states them; an authorisation owed adds those of the definition gate, the first gate after `undefined`, whatever gate the task's status names, since the authorisation reviews the definition ([README.md#junctions](README.md#junctions)); and a reaffirmation keeps the criteria alone, since the work at its gate is done.
  - provenance, as the brief: one item, written to stand alone, with the commit the agent makes when done and the commands that reproduce the view.
  
  **Example.** For noreply@anthropic.com on `main`, at glance:
-@@ -233,7 +246,7 @@ The owner's queue is empty until this design hands off, when it reads one review
+@@ -229,11 +242,27 @@ Reviews come first because each one unblocks other people's work; within a kind,
+ 
+ The owner's queue is empty until this design hands off, when it reads one review owed: `e9c6` at design.
+ 
++That queue reads a commit whose gates state their criteria alone. Under the software gate set of language 0.5.0, an authorisation owed for a proposed task that stands at `undefined` reads at detail, in content:
++
++```
++Authorisation owed  a0de Gate conditions
++Gate                ❔ undefined: No one has started work on the definition
++Authorises          📝 defined: Title, description, assignee and references define the outcome
++Risk                Nobody agrees what the task delivers, why, or who answers for it
++Conditions          1. The title is a noun phrase that names the main artefact the task delivers or the property it achieves
++                    2. The title is short enough to recognise at a glance and specific enough to tell the task apart from every other task in the project
++                    … five more
++Guidance            - The description states the outcome, not the method; detail that belongs to the design binds the solution too early
++                    … two more
++```
++
++The item's gate is the one the status names, and it keeps its criteria. The fields are the definition gate's, under that gate's own line, at whatever gate the task stands: they are what the authority checks. The detail writes every condition; the example folds for length.
++
+ ### The brief
  
  A brief is the queue's provenance level for one item, written so that an agent starts from it alone. It holds, in order:
  
@@ -69,7 +89,7 @@ index 8509e0d..559f9f3 100644
  2. The task: its description and references, its parent chain by title, and the description of the task whose entry supplies the contributor, since that entry is what sends the work to this agent.
  3. The requirements with their texts and conditions, a cross-project one with its `url`, `id` and the commit it reads, and the dependents this junction unblocks.
  4. The status with its note, date and recorder.
-@@ -273,6 +286,22 @@ The reviewer passes the gate with a commit carrying: Reviewed: e9c6 design
+@@ -273,6 +302,22 @@ The reviewer passes the gate with a commit carrying: Reviewed: e9c6 design
  Reproduce: tabloio queue --person noreply@anthropic.com --brief e9c6 design
  ```
  
