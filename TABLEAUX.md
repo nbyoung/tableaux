@@ -4,16 +4,16 @@
 
 Legend: `tabloio gates`.
 
-| Id | Task | ❔…📐 ×22 | 🧱 | 📏 | 🔗 | 🌍 | 🚀 |
-|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| [`437e`](.tableaux/tasks/437e.yaml) | **Tableaux tooling** |  | 🟢 | 🤖 | 🤖 | 🤖👀 | 🧑 |
-| [`bc63`](.tableaux/tasks/bc63.yaml) | &nbsp;&nbsp;**Method** (31) |  | 🟢 | 🤖 | 🤖 | 🤖👀 | 🧑 |
-| [`77b2`](.tableaux/tasks/77b2.yaml) | &nbsp;&nbsp;tablo: backend library and plumbing |  |  |  |  | 🟢 | 🪆 |
-| [`6103`](.tableaux/tasks/6103.yaml) | &nbsp;&nbsp;tabloio: command line, output and input |  |  |  |  | 🟢 | 🪆 |
-| [`c6e8`](.tableaux/tasks/c6e8.yaml) | &nbsp;&nbsp;tablotui: terminal user interface |  |  |  |  | 🟢 | 🪆 |
-| [`595e`](.tableaux/tasks/595e.yaml) | &nbsp;&nbsp;tableaud: local daemon and HTML |  |  |  |  | 🟢 | 🪆 |
+| Id | Task | ❔ | 📝 | 📌 | 🔧 | 📐 | 🧱 | 📏 | 🔗 | 🌍 | 🚀 |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| [`437e`](.tableaux/tasks/437e.yaml) | **Tableaux tooling** |  |  |  |  |  | 🟢 | 🤖 | 🤖 | 🤖👀 | 🧑 |
+| [`bc63`](.tableaux/tasks/bc63.yaml) | &nbsp;&nbsp;**Method** (32) |  |  |  |  |  | 🟢 | 🤖 | 🤖 | 🤖👀 | 🧑 |
+| [`77b2`](.tableaux/tasks/77b2.yaml) | &nbsp;&nbsp;tablo: backend library and plumbing |  |  |  |  |  |  |  |  | 🟢 | 🪆 |
+| [`6103`](.tableaux/tasks/6103.yaml) | &nbsp;&nbsp;tabloio: command line, output and input |  |  |  |  |  |  |  |  | 🟢 | 🪆 |
+| [`c6e8`](.tableaux/tasks/c6e8.yaml) | &nbsp;&nbsp;tablotui: terminal user interface |  |  |  |  |  |  |  |  | 🟢 | 🪆 |
+| [`595e`](.tableaux/tasks/595e.yaml) | &nbsp;&nbsp;tableaud: local daemon and HTML |  |  |  |  |  |  |  |  | 🟢 | 🪆 |
 
-❔ undefined · 📐 design · 🧱 implementation · 📏 unit · 🔗 integrate · 🌍 validate · 🚀 release · 🟢 nominal · 🧑 a person contributes · 🤖 an agent contributes · 👀 a reviewer accepts · 🪆 a subproject does the work.
+❔ undefined · 📝 defined · 📌 mockup · 🔧 function · 📐 design · 🧱 implementation · 📏 unit · 🔗 integrate · 🌍 validate · 🚀 release · 🟢 nominal · 🧑 a person contributes · 🤖 an agent contributes · 👀 a reviewer accepts · 🪆 a subproject does the work.
 
 ## Notes
 
