@@ -4,14 +4,15 @@
 # a later commit that changes them updates the facts, and the owner moves the
 # tag to that commit in the same step.
 entry: tableaux-tooling
-language: 0.4.0
+language: 0.5.0
 trunk: { stated: main }
 source: { repository: ../../.., ref: corpus/tooling }   # a tag the owner moves; see README.md
 valid: true
 findings:
-  # H3, one per commit: opus ran where the junction states sonnet. A status commit is at the junction
-  # of the gate it records, or, where the gate stays, at the next applicable one (README Junctions).
-  # No R9 and no J19: 77b2 stands at implementation, and every subproject states 0.4.0 at its pin.
+  # H3, one per commit: opus ran where the junction states sonnet, but for a0de's two, whose comments
+  # name the models. A status commit is at the junction of the gate it records, or, where the gate
+  # stays, at the next applicable one (README Junctions).
+  # No R9 and no J19: 77b2 stands at validate, and every subproject states 0.5.0 at its pin.
   - { rule: H3, severity: warning, task: "7166", gate: implementation }        # five: a note, the design hand-off and record, the implementation hand-off and record
   - { rule: H3, severity: warning, task: "7166", gate: implementation }
   - { rule: H3, severity: warning, task: "7166", gate: implementation }
@@ -21,6 +22,8 @@ findings:
   - { rule: H3, severity: warning, task: "9f3f", gate: implementation }
   - { rule: H3, severity: warning, task: "9f3f", gate: implementation }
   - { rule: H3, severity: warning, task: "9f3f", gate: implementation }
+  - { rule: H3, severity: warning, task: "a0de", gate: defined }               # fable recorded the gate where the root states haiku
+  - { rule: H3, severity: warning, task: "a0de", gate: design }                # opus recorded the gate where bc63 states fable; a0de states opus at implementation
   - { rule: H3, severity: warning, task: "ac33", gate: implementation }        # four, as 9f3f
   - { rule: H3, severity: warning, task: "ac33", gate: implementation }
   - { rule: H3, severity: warning, task: "ac33", gate: implementation }
@@ -29,9 +32,10 @@ findings:
   - { rule: H3, severity: warning, task: "fcec", gate: unit }                  # opus recorded the gate
   - { rule: H3, severity: warning, task: "fcec", gate: integrate }             # opus recorded the gate
   # H4: the next junction, validate, has the owner as reviewer and no Reviewed: commit, the newest
-  # event is the agent contributor's, and the status states no review. 7166, 9f3f, ac33 and fcec
-  # draw none: the owner's note of the language 0.4 is the newest event of the first three, and
-  # fcec states review. H5: none, since no status states review after its reviewer's Reviewed: commit.
+  # event is the agent contributor's, and the status states no review. 7166, 9f3f, ac33, fcec and
+  # a0de stand at validate after the owner's Reviewed: commit, and the owner records 77b2, 6103, c6e8
+  # and 595e at validate; none draws H4, since the next junction, release, has no reviewer.
+  # H5: none, since no status states review after its reviewer's Reviewed: commit.
   - { rule: H4, severity: information, task: "7861", file: status/7861.yaml, gate: validate }
   - { rule: H4, severity: information, task: "c2ad", file: status/c2ad.yaml, gate: validate }
   - { rule: H4, severity: information, task: "e3cb", file: status/e3cb.yaml, gate: validate }
@@ -39,16 +43,132 @@ findings:
 
 owner: nbyoung@nbyoung.com
 root: "437e"
-count: { tasks: 37, leaves: 32 }
+count: { tasks: 38, leaves: 33 }                                   # a0de joins bc63
+
+# The gates in the file's order, each with its criteria and the risk, conditions and guidance it
+# states at language 0.5.0: undefined states a risk alone, and every other gate states all three.
+gates:
+  - key: undefined
+    criteria: No one has started work on the definition
+    risk: None; the gate records a need and retires no risk
+  - key: defined
+    criteria: Title, description, assignee and references define the outcome
+    risk: Nobody agrees what the task delivers, why, or who answers for it
+    conditions:
+      - The title is a noun phrase that names the main artefact the task delivers or the property it achieves
+      - The title is short enough to recognise at a glance and specific enough to tell the task apart from every other task in the project
+      - The description states the outcome, its purpose and its scope, including what lies outside it, well enough that an informed domain expert can specify the mockup and the functional prototype
+      - The assignee answers for all the task's work, doing it or delegating it through the task's junctions
+      - The references cite every applicable historical precedent, requirement, design pattern and technical constraint
+      - The junctions, the task's own or those it inherits, record each gate that does not apply and each gate the task hands to a subproject
+      - The requirements name every task whose result this task needs
+    guidance:
+      - The description states the outcome, not the method; detail that belongs to the design binds the solution too early
+      - A change to an authorised task by anyone but one of its authorities returns it to proposed (the Tableaux README.md, Proposed and authorised tasks), so a definition that has to change often was not ready
+      - A task with no applicable reference carries none; the condition asks for every reference that applies, not for at least one
+  - key: mockup
+    criteria: A mockup conveys the outcome and its essential trade-offs
+    risk: The task delivers the wrong outcome, one its users or neighbouring tasks do not want
+    conditions:
+      - The mockup depicts each aspect of the outcome that its users or neighbouring tasks might not accept, among its appearance, its function as they would experience it, and its interfaces with their outcomes
+      - The mockup puts the task's essential trade-offs before an informed analyst, in whatever medium conveys them most cheaply and quickly
+      - Deliberation over the mockup settles, or explicitly defers, each trade-off it raises
+      - The mockup claims nothing about feasibility; whatever technology it uses, it is no evidence for the functional prototype gate
+    guidance:
+      - The mockup omits the aspects nobody doubts; depicting them costs time and settles nothing
+      - The mockup exists to provoke deliberation and explore the solution space cheaply; its value lies in the discussion, not in its fidelity
+      - A person might use hand-drawn sketches, scale or toy physical models, or altered screenshots of incumbent solutions
+      - An agent may use sophisticated media, or the eventual implementation technology, where that conveys the mockup's goals most expediently
+      - 'The mockup is scaffolding; the project does not maintain it after the gate, and later decisions live in the design (Parnas and Clements, "A Rational Design Process: How and Why to Fake It", 1986)'
+      - More fidelity answers more questions, but it costs time and anchors the discussion on one solution
+  - key: function
+    criteria: A technical demonstration of function exists
+    risk: The chosen technology cannot achieve the required function
+    conditions:
+      - The demonstration uses the specific technology the task's eventual solution employs
+      - The demonstration proves that this technology achieves each functional requirement the definition and the mockup settle
+      - The demonstration runs on at least one representative execution environment or target
+      - The tests prove the specified function and no more; they leave the full range of inputs, environments and failure modes to the design gate
+      - The contributor records the technology choice and each unknown the demonstration leaves open, where the design's contributor finds them
+    guidance:
+      - A narrow prototype retires feasibility risk quickly and leaves coverage risk to the design; a broad one delays the evidence
+      - The prototype may be discarded; the design need not grow from its code
+      - A project that must prove physical properties follows this gate with the performance or reliability gate
+  - key: design
+    criteria: A model and sufficient tests exist
+    risk: The solution does not hold across every environment, input and interface, or its parts do not compose
+    conditions:
+      - The design defines every execution environment, target and peripheral hardware configuration the solution supports
+      - The design models the composite system's function and performance well enough to implement from
+      - The design enumerates the input combinations and failure modes the functional prototype deferred, and states the intended behaviour for each
+      - The design defines every system and integration test of function and performance, each traceable to a requirement or to the model
+      - The design defines the field evaluation criteria that the validation gate applies
+      - The design identifies and references every externally sourced component
+      - The design specifies, or references the specification of, every component interface completely
+    guidance:
+      - Sufficient means a reviewer can derive the implementation and its tests without making a further design decision
+      - Completeness costs time before implementation; a gap left here surfaces as rework during integration, where it costs most
+  - key: implementation
+    criteria: Artefacts suffice for unit, integration and validation tests
+    risk: The solution cannot be built as designed, completely and repeatably
+    conditions:
+      - Every locally developed component is complete; no placeholder stands in for designed function
+      - Every externally sourced component is pinned to a version and referenced
+      - The build produces the artefacts from version-controlled sources, and repeating it from the same sources produces equivalent artefacts
+      - The contributor defines the unit tests for every locally developed component and the tests the project relies on for each externally sourced component
+    guidance:
+      - A departure from the design returns to the design gate rather than living only in the code
+      - Unit tests defined here follow the code's structure; tests defined at the design gate would constrain that structure earlier
+  - key: unit
+    criteria: All prescribed unit tests pass
+    risk: A component does not meet its own specification
+    conditions:
+      - Every defined unit test passes in every execution environment, target and hardware configuration the design defines
+      - Every defined unit test runs; the reviewer accepts each one skipped, disabled or waived
+      - The tests run against the artefacts and pinned versions the implementation gate produced
+    guidance:
+      - A configuration left untested here moves its risk to integration
+  - key: integrate
+    criteria: Assembled with neighbouring components
+    risk: Components that work alone fail together, or the assembled system departs from the design's model
+    conditions:
+      - The assembly includes the neighbouring tasks' outcomes at the versions the project fixes
+      - Every system and integration test of function and performance passes in every execution environment, target and hardware configuration the design defines
+      - Measured performance agrees with the design's model, or the design records the difference
+      - The field evaluation is ready; its conditions, use cases, sites and evaluators are arranged
+    guidance:
+      - Integrating early and often finds interaction faults cheaply but costs churn; integrating once finds them late
+  - key: validate
+    criteria: Passes user and field tests
+    risk: The verified solution does not serve its users' needs under real conditions
+    conditions:
+      - Every field evaluation criterion passes under its specified conditions and use cases
+      - Representative users or operators, not only the contributors, carry out or witness the evaluation
+      - The evaluated artefacts are the release candidate, identified by version
+      - The contributor fixes and re-verifies each defect the evaluation finds, or the reviewer accepts it as a known issue
+    guidance:
+      - Verification asks whether the solution meets its specification; validation asks whether the specification meets the need
+      - Each condition or use case left out of the field evaluation is a risk the release accepts
+  - key: release
+    criteria: All variants documented and approved
+    risk: The delivered solution cannot be identified, reproduced, supported or traced to its approval
+    conditions:
+      - The documentation describes every released variant, and the junction's reviewer, or its contributor where it has none, approves each
+      - The released artefacts are exactly the validated ones, identified by version and digest
+      - The project documents every source repository and secures it against loss and unauthorised change
+      - The project documents every build configuration and workflow and keeps them under version control, so that an authorised party can rebuild each variant
+      - The release states its known issues, its limitations, the licences of its own and its externally sourced components, and how users report defects
+    guidance:
+      - Each approval step protects users and delays them; the project sets the controls the outcome's risk warrants
 
 tasks:
   "437e":
     parent: null
     authorities: []
     authorisation: { state: authorised, by: nbyoung@nbyoung.com }
-    status:                                                         # derived: every child stands at implementation and nominal,
-      gate: implementation                                          # so the first in display order, bc63, decides, and it takes
-      state: nominal                                                # its state and note from its own first, c2ad
+    status:                                                         # derived: bc63 holds the earliest gate, implementation, since
+      gate: implementation                                          # 77b2, 6103, c6e8 and 595e stand at validate; bc63 takes its
+      state: nominal                                                # state and note from its first child there, c2ad
       note: "The Roles text is on the trunk and covers all seven roles; the validate gate awaits the owner"
       date: 2026-09-30                                              # the oldest of the children considered
       derived: true
@@ -76,12 +196,11 @@ tasks:
       release:        { kind: plain, contributor: nbyoung@nbyoung.com, source: "437e" }
     applicable: [undefined, defined, design, implementation, unit, integrate, validate, release]
     requires:
-      - { id: "e3cb", from: implementation, to: implementation, met: true, due: true, condition: met }   # e3cb stands at unit; fcec's next gate is validate
-    status:                                                         # the hand-off of validate to the owner
-      gate: integrate
+      - { id: "e3cb", from: implementation, to: implementation, met: true, due: true, condition: met }   # e3cb stands at unit; fcec's next gate is release
+    status:                                                         # the agent records validate after the owner's Reviewed: fcec validate
+      gate: validate
       state: nominal
-      reason: review
-      note: "Validate awaits the owner's review; on the merge the corpus builds, check.py passes, tablo v0.2.0 passes all 120 entries with tableaux-tooling restated at 0.4.0, every rule in RULES.md names an entry, 84 of its 88 sources read as the texts and schemas do and four quote a sentence the text now extends (P1, J2, J3, S8), the whole suites of tablotui and tableaud pass, and tabloio's passes but for TestRealBrief and TestRealMockups, which read this plan at the tag, pass at 50a373b and follow the tag when tabloio's corpus lock moves; the owner moves corpus/tooling to the merge"
+      note: "The tools and the corpus follow the text, under the owner's review (2bb6262); at b678789, where corpus/tooling stands, the corpus builds, check.py passes, tablo v0.2.0 passes all 120 entries and confirms all 88 rules, 84 of the 88 sources in RULES.md read as the texts and schemas do and four quote a sentence the text now extends (P1, J2, J3, S8), and the whole suites of tabloio, tablotui and tableaud pass, tabloio reading the tooling plan at its lock's tooling since 1879db2"
       date: 2026-10-21
       recorder: noreply@anthropic.com
   "77b2":
@@ -90,9 +209,9 @@ tasks:
     junctions:
       default: { kind: plain, contributor: nbyoung@nbyoung.com }   # the assignee
       design:  { kind: recursive, subproject: { url: subprojects/tablo }, source: "77b2" }   # the task-level field stands for it at each gate after defined; id defaults to that project's root
-    subproject: { url: subprojects/tablo, pin: 21d423c4bdc1323125f2fffc41133435ea010764 }
-    status:                                                         # the gate is the file's; the rest is the root of tablo's plan at the pin
-      gate: implementation
+    subproject: { url: subprojects/tablo, pin: 2a368653bf33b3c8cfafbf793b46eefbdb8231d5 }
+    status:                                                         # the gate is the file's; the rest is the root of tablo's plan at the pin,
+      gate: validate                                                # which rolls up to integrate from 3d4f, its child at the earliest gate
       state: nominal
-      note: "The skeleton is on the trunk and passes vet and test locally and in CI run 36673445640 on e416c19; formatting, lint and the release workflow are in place"
-      date: 2026-09-30
+      note: "Each front end builds and passes on tablo at 0.5.0 by its main (tabloio 77d3972, tablotui 853f16d, tableaud b6d305e), save tabloio's two 5fe3 provenance goldens, which predate tablo v0.2.1 and which 5b01's implementation regenerates by the owner's ruling of 2026-12-08; the front-end designs move the skipped-key lists in T5, tableaud's internal/web/testdata/skipped-fields.txt in 4a42 and tablotui's internal/source/testdata/skipped-keys.txt in 04c3 once it reads a project at 0.5.0, while whether tabloio's internal/cli/testdata/t17-skipped-keys.txt moves is 5b01's to decide; validate needs the owner reading a project at 0.5.0 through the released tools, at plan T9."
+      date: 2026-10-26                                              # the oldest of the children considered there
