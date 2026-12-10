@@ -7,7 +7,7 @@ Legend: `tabloio gates`.
 | Id | Task | ❔…📐 ×22 | 🧱 | 📏 | 🔗 | 🌍 | 🚀 |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|
 | [`437e`](.tableaux/tasks/437e.yaml) | **Tableaux tooling** |  | 🟢 | 🤖 | 🤖 | 🤖👀 | 🧑 |
-| [`bc63`](.tableaux/tasks/bc63.yaml) | &nbsp;&nbsp;**Method** (32) |  | 🟢 | 🤖 | 🤖 | 🤖👀 | 🧑 |
+| [`bc63`](.tableaux/tasks/bc63.yaml) | &nbsp;&nbsp;**Method** (31) |  | 🟢 | 🤖 | 🤖 | 🤖👀 | 🧑 |
 | [`77b2`](.tableaux/tasks/77b2.yaml) | &nbsp;&nbsp;tablo: backend library and plumbing |  |  |  |  | 🟢 | 🪆 |
 | [`6103`](.tableaux/tasks/6103.yaml) | &nbsp;&nbsp;tabloio: command line, output and input |  |  |  |  | 🟢 | 🪆 |
 | [`c6e8`](.tableaux/tasks/c6e8.yaml) | &nbsp;&nbsp;tablotui: terminal user interface |  |  |  |  | 🟢 | 🪆 |
