@@ -1,3 +1,3 @@
-gate: unit
+gate: validate
 state: nominal
-note: schemas/check.sh (files agree with SYNTAX.md, version 0.2.1) and schemas/load.py (files load as JSON Schema 2020-12) pass; every .tableaux file validates
+note: The six schema files agree with SYNTAX.md and load as JSON Schema 2020-12 at language 0.5.0; tablo 0.3.0 validates the project against them
