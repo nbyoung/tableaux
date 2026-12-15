@@ -1,0 +1,39 @@
+{
+  "project": "Tableaux — Distributed Planning and Tracking",
+  "color_palette": [
+    {
+      "name": "Rule Ink",
+      "hex": "#1C1D1F",
+      "dark_hex": "#E6E6E3",
+      "role": "Primary brand color: the rules of the mark, structural typography and body text"
+    },
+    {
+      "name": "Provenance Plum",
+      "hex": "#663D80",
+      "dark_hex": "#C8A6DD",
+      "role": "Secondary accent: links, provenance and highlights"
+    },
+    {
+      "name": "Sheet Paper",
+      "hex": "#F1F1EC",
+      "dark_hex": "#212326",
+      "role": "Neutral background, cell fill and the undefined state"
+    },
+    {
+      "name": "Nominal Green",
+      "hex": "#5FD295",
+      "role": "The dot of the mark and the nominal state; never carries text"
+    },
+    {
+      "name": "At-risk Yellow",
+      "hex": "#F8CA4D",
+      "role": "The at_risk state and warning highlights; never carries text"
+    },
+    {
+      "name": "Stalled Red",
+      "hex": "#CF253E",
+      "dark_hex": "#EC6A7A",
+      "role": "The stalled state and error highlights"
+    }
+  ]
+}

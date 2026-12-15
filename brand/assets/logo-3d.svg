@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="35.27795 148.16667 26.458333 26.458333">
+<title>Tableaux</title>
+<style>.bars0{stop-color:#3A3D43}.bars1{stop-color:#141517}@media (prefers-color-scheme: dark){.bars0{stop-color:#E6E6E3}.bars1{stop-color:#9A9DA3}}</style>
+<defs>
+<radialGradient id="dot-base" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(57.038725,162.15179) rotate(130.168) scale(14.014652,14.014652)">
+      <stop offset="0.189563" style="stop-color:#5AE68D;stop-opacity:1" />
+      <stop offset="0.835376" style="stop-color:#43A684;stop-opacity:1" />
+    </radialGradient>
+<linearGradient id="dot-top" gradientUnits="userSpaceOnUse" x1="52.916668" y1="158.750004" x2="52.916668" y2="162.025798">
+      <stop offset="0" style="stop-color:#5ED284;stop-opacity:1" />
+      <stop offset="1" style="stop-color:#5ED284;stop-opacity:0" />
+    </linearGradient>
+<radialGradient id="dot-highlight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(57.290709,163.159727) rotate(136.38) scale(7.396591,7.970762)">
+      <stop offset="0.178657" style="stop-color:#6FFCA5;stop-opacity:1" />
+      <stop offset="1" style="stop-color:#65E6A7;stop-opacity:0" />
+    </radialGradient>
+<radialGradient id="dot-rim" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(55.180342,165.80556) rotate(180) scale(9.701389,10.079365)">
+      <stop offset="0.62013" style="stop-color:#64CB85;stop-opacity:0" />
+      <stop offset="0.951299" style="stop-color:#A4E4B7;stop-opacity:1" />
+    </radialGradient>
+<radialGradient id="dot-shade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(52.916668,162.277782) rotate(90) scale(11.181796,11.585021)">
+      <stop offset="0.732143" style="stop-color:#4A9795;stop-opacity:0" />
+      <stop offset="1" style="stop-color:#718CAD;stop-opacity:1" />
+    </radialGradient>
+<radialGradient id="bars-base" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(56.235974,154.545018) rotate(130.168) scale(26.277471)">
+      <stop offset="0.189563" class="bars0" />
+      <stop offset="0.835376" class="bars1" />
+    </radialGradient>
+<linearGradient id="bevel-crossbar" gradientUnits="userSpaceOnUse" x1="0" y1="153.45833" x2="0" y2="156.98628">
+      <stop offset="0" style="stop-color:#FFFFFF;stop-opacity:0.3" />
+      <stop offset="0.3" style="stop-color:#FFFFFF;stop-opacity:0" />
+      <stop offset="0.6" style="stop-color:#000000;stop-opacity:0" />
+      <stop offset="1" style="stop-color:#000000;stop-opacity:0.45" />
+    </linearGradient>
+<linearGradient id="bevel-stem" gradientUnits="userSpaceOnUse" x1="44.09705" y1="0" x2="40.569617" y2="0">
+      <stop offset="0" style="stop-color:#FFFFFF;stop-opacity:0.3" />
+      <stop offset="0.3" style="stop-color:#FFFFFF;stop-opacity:0" />
+      <stop offset="0.6" style="stop-color:#000000;stop-opacity:0" />
+      <stop offset="1" style="stop-color:#000000;stop-opacity:0.45" />
+    </linearGradient>
+</defs>
+<path style="fill:url(#bars-base)" d="m 40.569617,148.16667 v 5.29166 H 35.27795 l 1.763717,3.52795 h 3.52795 v 15.875 l 3.527433,1.76372 v -17.63872 h 17.639233 l -1.764233,-3.52795 h -15.875 v -3.52795 z" />
+<path style="fill:url(#bevel-stem)" d="M 40.569617,148.16667 44.09705,149.93038 V 153.45833 H 40.569617 Z" />
+<path style="fill:url(#bevel-stem)" d="M 40.569617,156.98628 H 44.09705 V 174.625 L 40.569617,172.86128 Z" />
+<linearGradient gradientUnits="userSpaceOnUse" x1="0" y1="153.45833" x2="0" y2="156.98628">
+      <stop offset="0" style="stop-color:#FFFFFF;stop-opacity:0.3" />
+      <stop offset="0.3" style="stop-color:#FFFFFF;stop-opacity:0" />
+      <stop offset="0.6" style="stop-color:#000000;stop-opacity:0" />
+      <stop offset="1" style="stop-color:#000000;stop-opacity:0.45" />
+    </linearGradient>
+<circle style="fill:url(#dot-base)" cx="52.916668" cy="165.80556" r="7.0555558" />
+<circle style="fill:url(#dot-top)" cx="52.916668" cy="165.80556" r="7.0555558" />
+<circle style="fill:url(#dot-highlight)" cx="52.916668" cy="165.80556" r="7.0555558" />
+<circle style="fill:url(#dot-rim)" cx="52.916668" cy="165.80556" r="7.0555558" />
+<circle style="fill:url(#dot-shade)" cx="52.916668" cy="165.80556" r="7.0555558" />
+</svg>

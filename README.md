@@ -1,4 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/assets/logo-3d-dark.svg">
+  <img src="brand/assets/logo-3d.svg" alt="Tableaux" width="100" height="100">
+</picture>
+
 # Tableaux
+
+**Boss your agents in Git**
 
 The Tableaux distributed planning and tracking system facilitates human and agentic collaboration on technical
 projects by leveraging Git's existing mechanisms for implementing work definition, authorisation, delegation,

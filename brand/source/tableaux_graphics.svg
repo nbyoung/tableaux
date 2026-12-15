@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="450pt"
+   height="180pt"
+   viewBox="0 0 158.75 63.5"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="tableaux_graphics.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="pt"
+     inkscape:window-width="1522"
+     inkscape:window-height="1005"
+     inkscape:window-x="106"
+     inkscape:window-y="36"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     showgrid="true"
+     showguides="false">
+    <inkscape:grid
+       id="grid18"
+       units="pt"
+       originx="0"
+       originy="0"
+       spacingx="1.7638889"
+       spacingy="1.7638889"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="50"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <!-- Dot: the five COLRv1 layers of U+1F7E2 in Segoe UI Emoji (Windows 11), scaled to the dot -->
+    <radialGradient id="dot-base" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(57.038725,162.15179) rotate(130.168) scale(14.014652,14.014652)">
+      <stop offset="0.189563" style="stop-color:#5AE68D;stop-opacity:1" />
+      <stop offset="0.835376" style="stop-color:#43A684;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="dot-top" gradientUnits="userSpaceOnUse"
+       x1="52.916668" y1="158.750004" x2="52.916668" y2="162.025798">
+      <stop offset="0" style="stop-color:#5ED284;stop-opacity:1" />
+      <stop offset="1" style="stop-color:#5ED284;stop-opacity:0" />
+    </linearGradient>
+    <radialGradient id="dot-highlight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(57.290709,163.159727) rotate(136.38) scale(7.396591,7.970762)">
+      <stop offset="0.178657" style="stop-color:#6FFCA5;stop-opacity:1" />
+      <stop offset="1" style="stop-color:#65E6A7;stop-opacity:0" />
+    </radialGradient>
+    <radialGradient id="dot-rim" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(55.180342,165.80556) rotate(180) scale(9.701389,10.079365)">
+      <stop offset="0.62013" style="stop-color:#64CB85;stop-opacity:0" />
+      <stop offset="0.951299" style="stop-color:#A4E4B7;stop-opacity:1" />
+    </radialGradient>
+    <radialGradient id="dot-shade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(52.916668,162.277782) rotate(90) scale(11.181796,11.585021)">
+      <stop offset="0.732143" style="stop-color:#4A9795;stop-opacity:0" />
+      <stop offset="1" style="stop-color:#718CAD;stop-opacity:1" />
+    </radialGradient>
+    <!-- Bars: Rule Ink lit from the upper right, as the dot is -->
+    <radialGradient id="bars-base" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(56.235974,154.545018) rotate(130.168) scale(26.277471)">
+      <stop offset="0.189563" style="stop-color:#3A3D43;stop-opacity:1" />
+      <stop offset="0.835376" style="stop-color:#141517;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="bevel-crossbar" gradientUnits="userSpaceOnUse"
+       x1="0" y1="153.45833" x2="0" y2="156.98628">
+      <stop offset="0" style="stop-color:#FFFFFF;stop-opacity:0.3" />
+      <stop offset="0.3" style="stop-color:#FFFFFF;stop-opacity:0" />
+      <stop offset="0.6" style="stop-color:#000000;stop-opacity:0" />
+      <stop offset="1" style="stop-color:#000000;stop-opacity:0.45" />
+    </linearGradient>
+    <linearGradient id="bevel-stem" gradientUnits="userSpaceOnUse"
+       x1="44.09705" y1="0" x2="40.569617" y2="0">
+      <stop offset="0" style="stop-color:#FFFFFF;stop-opacity:0.3" />
+      <stop offset="0.3" style="stop-color:#FFFFFF;stop-opacity:0" />
+      <stop offset="0.6" style="stop-color:#000000;stop-opacity:0" />
+      <stop offset="1" style="stop-color:#000000;stop-opacity:0.45" />
+    </linearGradient>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     style="display:inline">
+    <g
+       id="g-logo-3d"
+       inkscape:label="Logo 3D"
+       transform="translate(-35.27795,-148.16667)">
+      <path
+         id="bars-3d"
+         style="fill:url(#bars-base)"
+         d="m 40.569617,148.16667 v 5.29166 H 35.27795 l 1.763717,3.52795 h 3.52795 v 15.875 l 3.527433,1.76372 v -17.63872 h 17.639233 l -1.764233,-3.52795 h -15.875 v -3.52795 z" />
+      <path
+         id="bevel-stem-upper"
+         style="fill:url(#bevel-stem)"
+         d="M 40.569617,148.16667 44.09705,149.93038 V 153.45833 H 40.569617 Z" />
+      <path
+         id="bevel-stem-lower"
+         style="fill:url(#bevel-stem)"
+         d="M 40.569617,156.98628 H 44.09705 V 174.625 L 40.569617,172.86128 Z" />
+      <path
+         id="bevel-crossbar"
+         style="fill:url(#bevel-crossbar)"
+         d="M 35.27795,153.45833 H 59.97205 L 61.736283,156.98628 H 37.041667 Z" />
+      <circle
+         id="dot-3d-base"
+         style="fill:url(#dot-base)"
+         cx="52.916668" cy="165.80556" r="7.0555558" />
+      <circle
+         id="dot-3d-top"
+         style="fill:url(#dot-top)"
+         cx="52.916668" cy="165.80556" r="7.0555558" />
+      <circle
+         id="dot-3d-highlight"
+         style="fill:url(#dot-highlight)"
+         cx="52.916668" cy="165.80556" r="7.0555558" />
+      <circle
+         id="dot-3d-rim"
+         style="fill:url(#dot-rim)"
+         cx="52.916668" cy="165.80556" r="7.0555558" />
+      <circle
+         id="dot-3d-shade"
+         style="fill:url(#dot-shade)"
+         cx="52.916668" cy="165.80556" r="7.0555558" />
+    </g>
+    <g
+       id="g-logo-flat"
+       inkscape:label="Logo flat"
+       transform="translate(-3.52795,-148.16667)">
+      <path
+         id="bars-flat"
+         style="fill:#1C1D1F;fill-opacity:1"
+         d="m 40.569617,148.16667 v 5.29166 H 35.27795 l 1.763717,3.52795 h 3.52795 v 15.875 l 3.527433,1.76372 v -17.63872 h 17.639233 l -1.764233,-3.52795 h -15.875 v -3.52795 z" />
+      <circle
+         id="dot-flat"
+         style="fill:#5FD295;fill-opacity:1"
+         cx="52.916668" cy="165.80556" r="7.0555558" />
+    </g>
+    <g
+       id="g-logo-outline"
+       inkscape:label="Logo outline"
+       transform="translate(28.22205,-148.16667)">
+      <path
+         id="bars-outline"
+         style="fill:#FFFFFF;fill-opacity:1;stroke:#000000;stroke-width:1.0583333;stroke-linejoin:miter;stroke-opacity:1"
+         d="M 41.098784,149.022878 41.098784,153.987497 36.134104,153.987497 37.368731,156.457113 41.098784,156.457113 41.098784,172.534237 43.567883,173.768790 43.567883,156.457113 60.880017,156.457113 59.645028,153.987497 43.567883,153.987497 43.567883,150.257424 Z" />
+      <circle
+         id="dot-outline"
+         style="fill:#FFFFFF;fill-opacity:1;stroke:#000000;stroke-width:1.0583333;stroke-opacity:1"
+         cx="52.916668"
+         cy="165.80556"
+         r="6.5263891" />
+    </g>
+  </g>
+  <g
+     inkscape:label="Colours"
+     inkscape:groupmode="layer"
+     id="layer2"
+     style="display:inline">
+    <g
+       id="g-colours"
+       transform="translate(0,31.75)">
+      <clipPath
+         clipPathUnits="userSpaceOnUse"
+         id="clip-colours">
+        <rect
+           x="0"
+           y="0"
+           width="158.75"
+           height="31.75"
+           rx="1.7638889"
+           ry="1.7638889"
+           id="rect-clip-colours" />
+      </clipPath>
+      <g
+         id="g-swatches"
+         clip-path="url(#clip-colours)">
+        <!-- Rule Ink -->
+        <rect
+           id="swatch-rule-ink"
+           x="0.000000"
+           y="0"
+           width="26.458333"
+           height="31.75"
+           style="fill:#1C1D1F;fill-opacity:1" />
+        <text
+           xml:space="preserve"
+           id="role-rule-ink"
+           x="2.645833"
+           y="5.2916667"
+           style="font-size:1.7638889px;font-family:sans-serif;fill:#FFFFFF">rules · text</text>
+        <text
+           xml:space="preserve"
+           id="name-rule-ink"
+           x="2.645833"
+           y="24.694444"
+           style="font-weight:bold;font-size:2.1166667px;font-family:sans-serif;fill:#FFFFFF">Rule Ink</text>
+        <text
+           xml:space="preserve"
+           id="hex-rule-ink"
+           x="2.645833"
+           y="28.222222"
+           style="font-size:1.7638889px;font-family:monospace;fill:#FFFFFF">#1C1D1F</text>
+        <!-- Provenance Plum -->
+        <rect
+           id="swatch-provenance-plum"
+           x="26.458333"
+           y="0"
+           width="26.458333"
+           height="31.75"
+           style="fill:#663D80;fill-opacity:1" />
+        <text
+           xml:space="preserve"
+           id="role-provenance-plum"
+           x="29.104166"
+           y="5.2916667"
+           style="font-size:1.7638889px;font-family:sans-serif;fill:#FFFFFF">accent · links</text>
+        <text
+           xml:space="preserve"
+           id="name-provenance-plum"
+           x="29.104166"
+           y="24.694444"
+           style="font-weight:bold;font-size:2.1166667px;font-family:sans-serif;fill:#FFFFFF">Provenance Plum</text>
+        <text
+           xml:space="preserve"
+           id="hex-provenance-plum"
+           x="29.104166"
+           y="28.222222"
+           style="font-size:1.7638889px;font-family:monospace;fill:#FFFFFF">#663D80</text>
+        <!-- Sheet Paper -->
+        <rect
+           id="swatch-sheet-paper"
+           x="52.916666"
+           y="0"
+           width="26.458333"
+           height="31.75"
+           style="fill:#F1F1EC;fill-opacity:1" />
+        <text
+           xml:space="preserve"
+           id="role-sheet-paper"
+           x="55.562499"
+           y="5.2916667"
+           style="font-size:1.7638889px;font-family:sans-serif;fill:#1C1D1F">surface · undefined</text>
+        <text
+           xml:space="preserve"
+           id="name-sheet-paper"
+           x="55.562499"
+           y="24.694444"
+           style="font-weight:bold;font-size:2.1166667px;font-family:sans-serif;fill:#1C1D1F">Sheet Paper</text>
+        <text
+           xml:space="preserve"
+           id="hex-sheet-paper"
+           x="55.562499"
+           y="28.222222"
+           style="font-size:1.7638889px;font-family:monospace;fill:#1C1D1F">#F1F1EC</text>
+        <!-- Nominal Green -->
+        <rect
+           id="swatch-nominal-green"
+           x="79.374999"
+           y="0"
+           width="26.458333"
+           height="31.75"
+           style="fill:#5FD295;fill-opacity:1" />
+        <text
+           xml:space="preserve"
+           id="role-nominal-green"
+           x="82.020832"
+           y="5.2916667"
+           style="font-size:1.7638889px;font-family:sans-serif;fill:#1C1D1F">nominal</text>
+        <text
+           xml:space="preserve"
+           id="name-nominal-green"
+           x="82.020832"
+           y="24.694444"
+           style="font-weight:bold;font-size:2.1166667px;font-family:sans-serif;fill:#1C1D1F">Nominal Green</text>
+        <text
+           xml:space="preserve"
+           id="hex-nominal-green"
+           x="82.020832"
+           y="28.222222"
+           style="font-size:1.7638889px;font-family:monospace;fill:#1C1D1F">#5FD295</text>
+        <!-- At-risk Yellow -->
+        <rect
+           id="swatch-at-risk-yellow"
+           x="105.833332"
+           y="0"
+           width="26.458333"
+           height="31.75"
+           style="fill:#F8CA4D;fill-opacity:1" />
+        <text
+           xml:space="preserve"
+           id="role-at-risk-yellow"
+           x="108.479165"
+           y="5.2916667"
+           style="font-size:1.7638889px;font-family:sans-serif;fill:#1C1D1F">at_risk</text>
+        <text
+           xml:space="preserve"
+           id="name-at-risk-yellow"
+           x="108.479165"
+           y="24.694444"
+           style="font-weight:bold;font-size:2.1166667px;font-family:sans-serif;fill:#1C1D1F">At-risk Yellow</text>
+        <text
+           xml:space="preserve"
+           id="hex-at-risk-yellow"
+           x="108.479165"
+           y="28.222222"
+           style="font-size:1.7638889px;font-family:monospace;fill:#1C1D1F">#F8CA4D</text>
+        <!-- Stalled Red -->
+        <rect
+           id="swatch-stalled-red"
+           x="132.291665"
+           y="0"
+           width="26.458333"
+           height="31.75"
+           style="fill:#CF253E;fill-opacity:1" />
+        <text
+           xml:space="preserve"
+           id="role-stalled-red"
+           x="134.937498"
+           y="5.2916667"
+           style="font-size:1.7638889px;font-family:sans-serif;fill:#FFFFFF">stalled</text>
+        <text
+           xml:space="preserve"
+           id="name-stalled-red"
+           x="134.937498"
+           y="24.694444"
+           style="font-weight:bold;font-size:2.1166667px;font-family:sans-serif;fill:#FFFFFF">Stalled Red</text>
+        <text
+           xml:space="preserve"
+           id="hex-stalled-red"
+           x="134.937498"
+           y="28.222222"
+           style="font-size:1.7638889px;font-family:monospace;fill:#FFFFFF">#CF253E</text>
+      </g>
+    </g>
+  </g>
+</svg>
