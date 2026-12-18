@@ -212,7 +212,7 @@ A project does not write its gates from nothing: it copies the software gate set
 
 The software gate set suits a project whose deliverable is software, as most are. Copy it as `.tableaux/gates.yaml`.
 
-The set is a risk ladder. Each row names the dominant risk that remains when a task reaches the gate, the evidence that retires it, and the trade-off the gate's contributor manages.
+The set orders the gates by risk. Each row names the dominant risk that remains when a task reaches the gate, the evidence that retires it, and the trade-off the gate's contributor manages.
 
 | Gate | Dominant risk retired | Evidence | Trade-off |
 |---|---|---|---|
@@ -228,7 +228,7 @@ The set is a risk ladder. Each row names the dominant risk that remains when a t
 | `validate` 🌍 | The verified solution does not serve its users | Passing field evaluation | Field breadth against cost and delay |
 | `release` 🚀 | The delivered solution cannot be identified, reproduced, supported or traced to its approval | Approved, documented, controlled variants | Control against speed |
 
-The ladder moves from **what** (defined, mockup), through **whether it can work** (function, physical gates) and **how** (design, implementation), to **whether it does work**. Verification (`unit`, `integrate`) checks the solution against its specification; validation (`validate`) checks the specification against the need. `release` makes the result controllable.
+The gates run from **what** (defined, mockup), through **whether it can work** (function, physical gates) and **how** (design, implementation), to **whether it does work**. Verification (`unit`, `integrate`) checks the solution against its specification; validation (`validate`) checks the specification against the need. `release` makes the result controllable.
 
 ```yaml
 # gates.yaml — the software gate set
