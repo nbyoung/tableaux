@@ -23,6 +23,7 @@ Each logo is a T-bar and a dot on a 75 pt square, drawn on a 5 pt grid.
 | `assets/logo-3d.svg` | the README and the masthead of `tableaud serve`; a dark rule lightens the bars |
 | `assets/logo-3d-dark.svg` | the README's dark `<picture>` source, since GitHub's theme does not reach an SVG's media rule |
 | `assets/logo-flat.svg` | the masthead of a `tableaud export` and the favicon of `tableaud serve`; a dark rule lightens the bars |
+| `assets/logo-flat-dark.svg` | the flat logo on a dark ground where the reader ignores the media rule, such as a video's SVG decoder |
 | `assets/logo-outline.svg` | the favicon of a `tableaud export`, where the outline marks a static snapshot; black 3 pt lines on white, and a dark rule reverses them to white lines on black |
 | `assets/social-NAME.png` | the GitHub social preview of each repository, 1280 × 640 |
 

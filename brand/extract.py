@@ -9,6 +9,7 @@ source/tableaux_colours.json (the palette), and writes to assets/:
   logo-3d.svg           the 3D logo; a dark rule lightens the bars
   logo-3d-dark.svg      the 3D logo with the dark bars fixed, for <picture>
   logo-flat.svg         the flat logo; a dark rule lightens the bars
+  logo-flat-dark.svg    the flat logo with the dark ink fixed, for a reader that ignores the rule
   logo-outline.svg      the outline logo, black on white; a dark rule reverses it
   social-NAME.png       the GitHub social preview of each repository, 1280 x 640
 
@@ -110,10 +111,13 @@ def logo_3d(root, dark):
     return document(body, "Tableaux", defs, css)
 
 
-def logo_flat(root, pal):
+def logo_flat(root, pal, dark):
     bars, dot = by_id(root, "bars-flat"), by_id(root, "dot-flat")
     ink = pal["Rule Ink"]
-    css = f".ink{{fill:{ink['hex']}}}@media (prefers-color-scheme: dark){{.ink{{fill:{ink['dark_hex']}}}}}"
+    if dark:
+        css = f".ink{{fill:{ink['dark_hex']}}}"
+    else:
+        css = f".ink{{fill:{ink['hex']}}}@media (prefers-color-scheme: dark){{.ink{{fill:{ink['dark_hex']}}}}}"
     body = (f'<path class="ink" d="{bars.get("d")}"/>\n'
             f'<circle fill="{style(dot)["fill"]}" cx="{dot.get("cx")}" cy="{dot.get("cy")}" r="{dot.get("r")}"/>')
     return document(body, "Tableaux", css=css)
@@ -150,7 +154,8 @@ def main():
     files = {
         "logo-3d.svg": logo_3d(root, dark=False),
         "logo-3d-dark.svg": logo_3d(root, dark=True),
-        "logo-flat.svg": logo_flat(root, pal),
+        "logo-flat.svg": logo_flat(root, pal, dark=False),
+        "logo-flat-dark.svg": logo_flat(root, pal, dark=True),
         "logo-outline.svg": outline(root),
     }
     for name, text in files.items():
